@@ -35,11 +35,6 @@
             else document.documentElement.classList.add("dark");
             if (localStorage.getItem("tongan_font_pixel") === "true") {
                 document.documentElement.classList.add("pixel");
-                const link = document.createElement("link");
-                link.id = "pixel-font-link";
-                link.rel = "stylesheet";
-                link.href = "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap";
-                document.head.appendChild(link);
             }
         } catch (e) {}
     </script>
@@ -101,7 +96,7 @@
                     rows="1"
                     aria-label="Message input"
                     placeholder="Ask about my projects or background..."
-                    class="flex-1 bg-base border border-line rounded-lg px-3.5 py-2.5 text-sm sm:text-base text-primary placeholder:text-muted focus:outline-none focus:border-muted transition-colors resize-none max-h-36 min-h-[42px] leading-relaxed"></textarea>
+                    class="flex-1 bg-base border border-line rounded-lg px-3.5 py-2.5 text-base text-primary placeholder:text-muted focus:outline-none focus:border-muted transition-colors resize-none max-h-36 min-h-[42px] leading-relaxed"></textarea>
                 <button type="submit" id="chat-page-send" aria-label="Send message" disabled
                     class="h-[42px] px-3.5 rounded-lg bg-primary text-[var(--color-base)] hover:opacity-90 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center shrink-0">
                     <svg id="chat-send-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>

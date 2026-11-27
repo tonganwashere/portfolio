@@ -135,8 +135,16 @@ input:disabled {
     filter: invert(1);
 }
 
+@font-face {
+    font-family: "Monocraft";
+    src: url("/assets/fonts/Monocraft.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 html.pixel {
-    --font-sans: "Pixelify Sans", sans-serif;
+    --font-sans: "Monocraft", monospace;
 }
 
 .media-viewer[hidden] {

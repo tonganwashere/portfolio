@@ -35,11 +35,6 @@
             else document.documentElement.classList.add("dark");
             if (localStorage.getItem("tongan_font_pixel") === "true") {
                 document.documentElement.classList.add("pixel");
-                const link = document.createElement("link");
-                link.id = "pixel-font-link";
-                link.rel = "stylesheet";
-                link.href = "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap";
-                document.head.appendChild(link);
             }
         } catch (e) {}
     </script>

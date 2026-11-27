@@ -574,6 +574,11 @@
         outline: none;
         transition: border-color 0.15s;
       }
+      @media (max-width: 640px) {
+        .tongan-chat-input {
+          font-size: 16px;
+        }
+      }
       .tongan-chat-input::placeholder {
         color: var(--color-muted);
       }
