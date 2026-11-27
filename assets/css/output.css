@@ -1288,31 +1288,7 @@ button:disabled, [role="button"][aria-disabled="true"], input:disabled {
   filter: invert(1);
 }
 html.pixel {
-  --font-sans: "Silkscreen", monospace;
-}
-html.pixel body {
-  font-size: 13px;
-  line-height: 1.75;
-}
-html.pixel h1 {
-  font-size: 1.75rem !important;
-  line-height: 1.35 !important;
-}
-html.pixel h2 {
-  font-size: 1.25rem !important;
-  line-height: 1.35 !important;
-}
-html.pixel .text-xs {
-  font-size: 11px !important;
-}
-html.pixel .text-sm {
-  font-size: 12px !important;
-}
-html.pixel .text-base {
-  font-size: 13px !important;
-}
-html.pixel .text-lg {
-  font-size: 14px !important;
+  --font-sans: "Pixelify Sans", sans-serif;
 }
 .media-viewer[hidden] {
   display: none;

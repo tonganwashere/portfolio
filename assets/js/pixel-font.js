@@ -3,7 +3,7 @@
 
     var STORAGE_KEY = 'tongan_font_pixel';
     var FONT_ID = 'pixel-font-link';
-    var FONT_URL = 'https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap';
+    var FONT_URL = 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap';
 
     function ensureFontLoaded() {
         if (!document.getElementById(FONT_ID)) {
