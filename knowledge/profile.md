@@ -18,13 +18,22 @@
 - Tooling: VS Code (minimal extensions), Android Studio, Godot 4.7, native Git CLI, Bash, CMake.
 - Learning Approach: Learn by building real projects rather than watching tutorials.
 
+## Technical Skills
+- Languages: Java, C++, Python, Kotlin, JavaScript, GDScript, SQL
+- Web: HTML, CSS, Tailwind CSS (v4), Vanilla JS (IndexedDB, Service Workers, Web Bluetooth, SSE streaming)
+- Frameworks & Engines: Android SDK, Flask, Node.js (Vercel serverless), Godot 4.7, FTXUI, CustomTkinter
+- Databases: PostgreSQL, SQLite, IndexedDB
+- Graphics: OpenGL ES 2.0 (GLSL shaders)
+- Tools: Git, GitHub, CMake, PyInstaller, Ollama (local LLMs)
+
 ## Engineering Philosophy
 - Anti-Overengineering: Radical simplicity. Minimal code, minimal bloat, semantic structure, zero unnecessary frameworks.
 - Offline-First: Lives in a rented room in Phnom Penh with unreliable Wi-Fi, relying on mobile hotspot. Designs apps to work 100% offline without mandatory internet.
 - Favorite Language: Java (strict OOP structure, predictable, straightforward English keywords).
-- Career Motivation: Pragmatic and driven to achieve financial security through professional software engineering.
+- Career Motivation & Availability: Open to developer internships, junior roles, and serious collaborations (no elitist preference for a specific niche or stack). Pragmatic and driven to achieve financial security through professional software engineering.
 
 ## Contact
 - Website: https://tongan.dev
 - GitHub: https://github.com/tonganwashere
 - Telegram: @tonganwashere (https://t.me/tonganwashere)
+- Facebook: https://facebook.com/TongAnWasHere

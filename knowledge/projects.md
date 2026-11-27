@@ -55,6 +55,6 @@
 - Highlights: Tournament story mode where no characters die on screen (kneel rule). Deterministic integer math from day one for cross-platform physics parity. 7 melee weapons, no pay-to-win.
 
 ## 7. Other Projects
-- PixelArt BLE Canvas: Interactive 16x16 LED matrix canvas over Bluetooth Low Energy (ESP32, Web Bluetooth).
-- NEXA: Community forum and lost-and-found platform (ISTAD Foundation capstone, Top 1 team).
-- tongan.dev: Semantic portfolio built with vanilla HTML, Tailwind, and JS on GitHub Pages.
+- PixelArt BLE Canvas: Interactive 16x16 RGB LED matrix canvas controlled over Bluetooth Low Energy (ESP32, Web Bluetooth).
+- NEXA: Community forum website similar to Stack Overflow with a built-in lost-and-found section (ISTAD Foundation group capstone, Top 1 team out of 24 students).
+- tongan.dev & Tongan AI: Semantic personal portfolio built with vanilla HTML, Tailwind CSS v4, and vanilla JS on GitHub Pages, featuring a Monocraft pixel-font toggle (pixel pickaxe in the nav) and light/dark themes. Includes both a floating Ask AI widget and a dedicated /chat/ page powered by a Vercel serverless Node.js proxy (api/chat.js, iad1) streaming Gemini 3.5 Flash Lite (with automatic fallbacks) over SSE, fed by an automated Markdown-to-JSON compiler (scripts/build-knowledge.js) with sessionStorage-only chat history and zero tracking.
