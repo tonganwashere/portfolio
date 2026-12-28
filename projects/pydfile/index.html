@@ -67,11 +67,14 @@
 </head>
 
 <body class="bg-canvas text-primary font-sans antialiased min-h-screen flex flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-3 focus:py-2 focus:rounded-md focus:bg-canvas focus:text-primary focus:border focus:border-line focus:text-sm">Skip to content</a>
 
     <!-- Navigation Bar -->
-    <nav id="site-nav" class="sticky top-0 z-50 bg-canvas max-w-7xl mx-auto w-full px-6 py-5 flex items-center justify-between border-b border-line"></nav>
+    <header id="site-header" class="sticky top-0 z-50 w-full bg-canvas border-b border-transparent transition-colors duration-150">
+        <nav id="site-nav" aria-label="Primary" class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2"></nav>
+    </header>
 
-    <main class="max-w-7xl mx-auto w-full px-6 flex-1">
+    <main id="main-content" class="max-w-7xl mx-auto w-full px-6 flex-1">
 
         <!-- Breadcrumb + Prev/Next -->
         <div class="flex flex-wrap items-center justify-between py-8 gap-3 border-b border-line">

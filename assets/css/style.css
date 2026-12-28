@@ -80,7 +80,7 @@
         --color-muted: #555555;
     }
 
-    #site-nav,
+    #site-header,
     #tongan-assistant-root,
     #media-viewer {
         display: none !important;
