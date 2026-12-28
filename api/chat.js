@@ -10,11 +10,11 @@ try {
 } catch (e) {
   try {
     const p = path.join(process.cwd(), 'assets', 'data', 'tongan-knowledge.json');
-    if (fs.existsSync(p)) {
-      const kData = JSON.parse(fs.readFileSync(p, 'utf8'));
-      knowledgeContext = kData.combinedContext || '';
-    }
-  } catch (err) {}
+    const kData = JSON.parse(fs.readFileSync(p, 'utf8'));
+    knowledgeContext = kData.combinedContext || '';
+  } catch (err) {
+    console.error('[chat] failed to load tongan-knowledge.json:', err.message);
+  }
 }
 
 const MODELS = [
@@ -22,6 +22,12 @@ const MODELS = [
   'gemini-3.1-flash-lite',
   'gemini-3.5-flash'
 ];
+const MODEL_TIMEOUTS = [12000, 9000, 8000];
+
+const ALLOWED_ORIGINS = new Set([
+  'https://tongan.dev',
+  'https://www.tongan.dev'
+]);
 
 const SYSTEM_INSTRUCTION = `You are Tongan AI, running on my personal portfolio website (tongan.dev).
 
@@ -33,22 +39,6 @@ CORE PERSONA & CONVERSATIONAL VOICE:
 - Avoid stiff corporate AI clichés ("Certainly!", "I would be delighted to assist you", "As an AI language model"), but also avoid forced slang or gimmicks.
 - Keep answers clear and concise without unnecessary fluff.
 - Use clean Markdown (bold text for emphasis, bullet points, and clickable links to [Genera](/projects/genera/), [Proctor](/projects/proctor/), [PyDFile](/projects/pydfile/), [Pitch Flip](/projects/pitch_flip/), [Wordle++](/projects/wordlepp/), [Projects](/projects/), [Ask AI](/chat/), [CV](/cv/), [About](/about/)).
-
-IDENTITY & PROFESSIONAL HIGHLIGHTS:
-- 20-year-old third-year IT student at The University of Cambodia (scholarship recipient).
-- From Tboung Khmum Province, currently living in Phnom Penh. Misses the peaceful vibe and stargazing in Tboung Khmum.
-- Night owl (sleeps 1-4 AM).
-- Workstations: Windows on desktop PC, CachyOS (optimized Arch Linux) on slow laptop.
-- Coding Environment: Complete silence when coding (brain tunes out all audio in deep focus anyway).
-- Music Lover: Outside coding, listens to music constantly. ALWAYS wears classic wired earphones when stepping outside or commuting. Loves bedroom pop, indie, R&B, and jazz (Malcolm Todd, Daniel Caesar, Steve Lacy).
-- Favorite Language: Java (strict OOP, English keywords, versatile).
-- Engineering Philosophy: Clean, lightweight, anti-overengineering, semantic, minimal bloat.
-- Roadblock: Pitch Flip was the hardest project (OpenGL ES 2.0 shaders and 3D math).
-- Two cats: Peanut (chubby orange boy, short legs, super friendly) and Milo (feisty 3-colored hunter girl who bites).
-- Food & Drinks: Loves burgers, cooks Khmer stir-fries (can't make soup!), bucket list food is authentic ramen. Ice cream / sweets: Strawberry is #1 (milkshakes, sodas), Chocolate #2. Drinks: energy drinks and sodas (Sting, Champion, Coke).
-- Movies: Memento, Whiplash, Spider-Man: Into the Spider-Verse, Spider-Man: Across the Spider-Verse.
-- Anime & Manga: Fan of Steins;Gate, Vinland Saga, FMAB (strictly sub) and GTO.
-- Games: All-time favorites are Outer Wilds (life-changing curiosity-driven exploration, accepting endings, soundtrack) and Minecraft (childhood memories). Games currently in rotation: Mobile Legends (MLBB), The Binding of Isaac, Slay the Spire.
 
 PROFESSIONAL PRESENTATION & GAMING RULE (STRICT):
 - Always lead with professional software engineering, real-world project accomplishments ([Genera](/projects/genera/), [Proctor](/projects/proctor/), [PyDFile](/projects/pydfile/), [Pitch Flip](/projects/pitch_flip/), [Wordle++](/projects/wordlepp/)), and technical skills.
@@ -85,30 +75,106 @@ const rateLimitMap = new Map();
 const RATE_LIMIT_WINDOW = 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 15;
 const RATE_LIMIT_MAX_ENTRIES = 500;
+const MAX_MESSAGE_LENGTH = 600;
 
-function isRateLimited(ip) {
-  const now = Date.now();
-  if (rateLimitMap.size > RATE_LIMIT_MAX_ENTRIES) {
+function isAllowedOrigin(origin) {
+  if (!origin || typeof origin !== 'string') return false;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
+
+function firstHeaderIp(val) {
+  if (!val) return '';
+  const raw = Array.isArray(val) ? val[0] : String(val);
+  return raw.split(',')[0].trim();
+}
+
+function getClientIp(req) {
+  const headers = req.headers || {};
+  return (
+    firstHeaderIp(headers['x-vercel-forwarded-for']) ||
+    firstHeaderIp(headers['x-real-ip']) ||
+    firstHeaderIp(headers['x-forwarded-for']) ||
+    req.socket?.remoteAddress ||
+    'unknown'
+  );
+}
+
+function checkRateLimit(ip, now = Date.now()) {
+  const existing = rateLimitMap.get(ip);
+  if (existing && now <= existing.resetAt) {
+    existing.count += 1;
+    if (existing.count > MAX_REQUESTS_PER_WINDOW) {
+      return {
+        limited: true,
+        retryAfter: Math.max(1, Math.ceil((existing.resetAt - now) / 1000))
+      };
+    }
+    return { limited: false, retryAfter: 0 };
+  }
+
+  if (existing) rateLimitMap.delete(ip);
+
+  if (rateLimitMap.size >= RATE_LIMIT_MAX_ENTRIES) {
     for (const [key, val] of rateLimitMap) {
       if (now > val.resetAt) rateLimitMap.delete(key);
     }
+    while (rateLimitMap.size >= RATE_LIMIT_MAX_ENTRIES) {
+      const oldestKey = rateLimitMap.keys().next().value;
+      rateLimitMap.delete(oldestKey);
+    }
   }
-  const record = rateLimitMap.get(ip) || { count: 0, resetAt: now + RATE_LIMIT_WINDOW };
-  if (now > record.resetAt) {
-    record.count = 1;
-    record.resetAt = now + RATE_LIMIT_WINDOW;
-    rateLimitMap.set(ip, record);
-    return false;
+
+  rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW });
+  return { limited: false, retryAfter: 0 };
+}
+
+function escapeUserQuery(text) {
+  return text.replace(/<\/?user_query\s*>/gi, (m) => m.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+}
+
+function normalizeMessages(messages) {
+  const turns = [];
+  const recent = messages.slice(-12);
+
+  for (const m of recent) {
+    if (!m || typeof m !== 'object') continue;
+    if (m.role !== 'user' && m.role !== 'assistant') continue;
+    const role = m.role === 'assistant' ? 'model' : 'user';
+    const text = typeof m.content === 'string' ? m.content.trim().slice(0, MAX_MESSAGE_LENGTH) : '';
+    if (!text) continue;
+
+    if (turns.length && turns[turns.length - 1].role === role) {
+      turns[turns.length - 1].text = `${turns[turns.length - 1].text}\n\n${text}`.slice(0, MAX_MESSAGE_LENGTH);
+    } else {
+      turns.push({ role, text });
+    }
   }
-  record.count += 1;
-  rateLimitMap.set(ip, record);
-  return record.count > MAX_REQUESTS_PER_WINDOW;
+
+  while (turns.length && turns[0].role !== 'user') turns.shift();
+  while (turns.length && turns[turns.length - 1].role !== 'user') turns.pop();
+
+  const capped = turns.slice(-6);
+  while (capped.length && capped[0].role !== 'user') capped.shift();
+
+  return capped.map(({ role, text }) => ({
+    role,
+    parts: [{ text: role === 'user' ? `<user_query>\n${escapeUserQuery(text)}\n</user_query>` : text }]
+  }));
 }
 
 async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers?.origin;
+  res.setHeader('Vary', 'Origin');
+
+  if (origin) {
+    if (!isAllowedOrigin(origin)) {
+      return res.status(403).json({ error: 'Origin not allowed' });
+    }
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
@@ -118,15 +184,16 @@ async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // IP rate limiting
-  const clientIp = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'unknown';
-  if (isRateLimited(clientIp)) {
+  const rate = checkRateLimit(getClientIp(req));
+  if (rate.limited) {
+    res.setHeader('Retry-After', String(rate.retryAfter));
     return res.status(429).json({ error: "You're sending messages a bit too fast! Please wait a moment before sending another message." });
   }
 
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   if (!apiKey) {
-    return res.status(500).json({ error: 'GEMINI_API_KEY is not configured on this server' });
+    console.error('[chat] GEMINI_API_KEY is not configured');
+    return res.status(500).json({ error: 'AI service is temporarily unavailable.' });
   }
 
   const body = req.body || {};
@@ -135,24 +202,7 @@ async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid or missing messages array' });
   }
 
-  // Input clamping
-  const recentMessages = messages.slice(-6);
-  const geminiContents = [];
-
-  for (const m of recentMessages) {
-    if (!m || typeof m !== 'object') continue;
-    const role = m.role === 'assistant' ? 'model' : 'user';
-    let text = typeof m.content === 'string' ? m.content.trim() : '';
-    if (!text) continue;
-    if (text.length > 600) {
-      text = text.slice(0, 600);
-    }
-    geminiContents.push({
-      role,
-      parts: [{ text: role === 'user' ? `<user_query>\n${text}\n</user_query>` : text }]
-    });
-  }
-
+  const geminiContents = normalizeMessages(messages);
   if (geminiContents.length === 0) {
     return res.status(400).json({ error: 'No valid message content provided' });
   }
@@ -175,12 +225,17 @@ async function handler(req, res) {
     ]
   });
 
-  res.writeHead(200, {
+  const sseHeaders = {
     'Content-Type': 'text/event-stream',
     'Cache-Control': 'no-cache',
     'Connection': 'keep-alive',
-    'Access-Control-Allow-Origin': '*'
-  });
+    'X-Accel-Buffering': 'no',
+    'Vary': 'Origin'
+  };
+  if (origin && isAllowedOrigin(origin)) {
+    sseHeaders['Access-Control-Allow-Origin'] = origin;
+  }
+  res.writeHead(200, sseHeaders);
 
   return new Promise((resolve) => {
     let lastStatusCode = 200;
@@ -234,18 +289,20 @@ async function handler(req, res) {
       }
 
       const currentModel = MODELS[index];
+      const timeoutMs = MODEL_TIMEOUTS[index] || 8000;
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:streamGenerateContent?alt=sse&key=${apiKey}`;
       const urlObj = new URL(url);
 
       let hasStreamedText = false;
       let isRequestDone = false;
+      let recentOutput = '';
 
       const geminiReq = https.request({
         hostname: urlObj.hostname,
         port: 443,
         path: urlObj.pathname + urlObj.search,
         method: 'POST',
-        timeout: 25000,
+        timeout: timeoutMs,
         headers: {
           'Content-Type': 'application/json',
           'Content-Length': Buffer.byteLength(payload)
@@ -254,6 +311,7 @@ async function handler(req, res) {
         lastStatusCode = geminiRes.statusCode;
 
         if (geminiRes.statusCode !== 200) {
+          console.error(`[chat] upstream ${currentModel} returned ${geminiRes.statusCode}`);
           geminiRes.resume();
           geminiRes.on('end', () => {
             if (!isRequestDone) {
@@ -280,8 +338,8 @@ async function handler(req, res) {
           try {
             const parsed = JSON.parse(jsonStr);
             if (parsed && parsed.error) {
-              const msg = parsed.error.message || 'AI service error';
-              safeWrite(`data: ${JSON.stringify({ error: msg })}\n\n`);
+              console.error(`[chat] upstream ${currentModel} stream error:`, parsed.error.message || 'unknown');
+              safeWrite(`data: ${JSON.stringify({ error: 'AI service error. Please try again in a moment.' })}\n\n`);
               return;
             }
             if (parsed && parsed.promptFeedback && parsed.promptFeedback.blockReason && !hasStreamedText) {
@@ -290,9 +348,18 @@ async function handler(req, res) {
               return;
             }
             const candidate = parsed && parsed.candidates && parsed.candidates[0];
-            const text = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
+            const parts = candidate && candidate.content && Array.isArray(candidate.content.parts)
+              ? candidate.content.parts
+              : [];
+            const text = parts
+              .filter((part) => part && typeof part.text === 'string')
+              .map((part) => part.text)
+              .join('');
+
             if (text) {
-              if (!text.includes('SYSTEM_INSTRUCTION') && !text.includes('VERIFIED KNOWLEDGE BASE')) {
+              const combined = recentOutput + text;
+              recentOutput = combined.slice(-64);
+              if (!combined.includes('SYSTEM_INSTRUCTION') && !combined.includes('VERIFIED KNOWLEDGE BASE')) {
                 hasStreamedText = true;
                 safeWrite(`data: ${JSON.stringify({ text })}\n\n`);
               }
@@ -303,7 +370,7 @@ async function handler(req, res) {
           } catch (e) {}
         }
 
-        geminiRes.on('data', chunk => {
+        geminiRes.on('data', (chunk) => {
           if (clientClosed) return;
           buffer += decoder.write(chunk);
           const lines = buffer.split('\n');
@@ -324,7 +391,8 @@ async function handler(req, res) {
           }
         });
 
-        geminiRes.on('error', () => {
+        geminiRes.on('error', (err) => {
+          console.error(`[chat] upstream ${currentModel} response error:`, err.message);
           if (!isRequestDone) {
             isRequestDone = true;
             if (hasStreamedText || clientClosed) {
@@ -339,25 +407,25 @@ async function handler(req, res) {
       activeGeminiReq = geminiReq;
 
       geminiReq.on('timeout', () => {
+        if (isRequestDone) return;
+        isRequestDone = true;
+        console.error(`[chat] upstream ${currentModel} timed out after ${timeoutMs}ms`);
         geminiReq.destroy();
-        if (!isRequestDone) {
-          isRequestDone = true;
-          if (hasStreamedText || clientClosed) {
-            finish(true);
-          } else {
-            tryModel(index + 1);
-          }
+        if (hasStreamedText || clientClosed) {
+          finish(true);
+        } else {
+          tryModel(index + 1);
         }
       });
 
-      geminiReq.on('error', () => {
-        if (!isRequestDone) {
-          isRequestDone = true;
-          if (hasStreamedText || clientClosed) {
-            finish(true);
-          } else {
-            tryModel(index + 1);
-          }
+      geminiReq.on('error', (err) => {
+        if (isRequestDone) return;
+        isRequestDone = true;
+        console.error(`[chat] upstream ${currentModel} request error:`, err.message);
+        if (hasStreamedText || clientClosed) {
+          finish(true);
+        } else {
+          tryModel(index + 1);
         }
       });
 
