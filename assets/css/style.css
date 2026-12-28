@@ -14,6 +14,7 @@
 }
 
 .dark {
+    color-scheme: dark;
     --color-canvas: #141414;
     --color-surface: #1c1c1c;
     --color-line: #272727;
@@ -72,6 +73,7 @@
 @media print {
     :root,
     .dark {
+        color-scheme: light;
         --color-canvas: #ffffff;
         --color-surface: #ffffff;
         --color-line: #d4d4d4;
@@ -82,7 +84,8 @@
 
     #site-header,
     #tongan-assistant-root,
-    #media-viewer {
+    #media-viewer,
+    #search-modal {
         display: none !important;
     }
 
@@ -164,4 +167,10 @@ input:disabled {
 
 html.pixel {
     --font-sans: "Monocraft", monospace;
+}
+
+@media (max-width: 639px) {
+    html.pixel #site-nav a {
+        font-size: 0.6875rem;
+    }
 }

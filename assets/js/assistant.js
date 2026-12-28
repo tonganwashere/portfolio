@@ -721,7 +721,7 @@
 
         <div class="tongan-chat-footer">
           <span>Ask about my code or life</span>
-          <span>Esc / Ctrl+K to close</span>
+          <span>Esc to close</span>
         </div>
       </div>
 
@@ -861,10 +861,7 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        toggleChat();
-      } else if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape' && isOpen) {
         toggleChat(false);
       }
     });
