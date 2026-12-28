@@ -2,42 +2,38 @@
 @source "../../**/*.html";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
     --font-sans: "Inter", sans-serif;
-    --color-surface: var(--color-surface);
-    --color-line: var(--color-line);
-    --color-muted: var(--color-muted);
-    --color-primary: var(--color-primary);
-    --color-sub: var(--color-sub);
-}
-
-.bg-base {
-    background-color: var(--color-base);
-}
-
-:root {
-    --color-base: #f8f7f4;
+    --color-canvas: #f8f7f4;
     --color-surface: #f0eeea;
     --color-line: #e0deda;
-    --color-muted: #5e5c56;
     --color-primary: #141414;
-    --color-sub: #6b6a65;
+    --color-sub: #52504b;
+    --color-muted: #6b6963;
 }
 
 .dark {
-    --color-base: #141414;
-    --color-surface: #181818;
+    --color-canvas: #141414;
+    --color-surface: #1c1c1c;
     --color-line: #272727;
-    --color-muted: #9c9a94;
     --color-primary: #f0eeea;
-    --color-sub: #888888;
+    --color-sub: #a8a6a0;
+    --color-muted: #8a8882;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
 }
 
 .reveal {
     opacity: 0;
-    transform: translateY(36px);
-    transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+    transform: translateY(16px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
 }
 
 .reveal.reveal-visible {
@@ -60,21 +56,45 @@
     animation: messageFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none), print {
     .reveal {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
     }
+}
 
+@media (prefers-reduced-motion: reduce) {
     .message-fade-in {
         animation: none !important;
     }
 }
 
+@media print {
+    :root,
+    .dark {
+        --color-canvas: #ffffff;
+        --color-surface: #ffffff;
+        --color-line: #d4d4d4;
+        --color-primary: #000000;
+        --color-sub: #333333;
+        --color-muted: #555555;
+    }
+
+    #site-nav,
+    #tongan-assistant-root,
+    #media-viewer {
+        display: none !important;
+    }
+
+    .dark img {
+        filter: none !important;
+    }
+}
+
 .project-card-item {
     border-left: 3px solid transparent;
-    transition: background-color 0.15s ease, border-left-color 0.2s ease, opacity 0.75s ease-out, transform 0.75s ease-out;
+    transition: background-color 0.15s ease, border-left-color 0.2s ease, opacity 0.4s ease-out, transform 0.4s ease-out;
     cursor: pointer;
 }
 
@@ -145,8 +165,4 @@ input:disabled {
 
 html.pixel {
     --font-sans: "Monocraft", monospace;
-}
-
-.media-viewer[hidden] {
-    display: none;
 }

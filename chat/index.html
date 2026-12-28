@@ -40,10 +40,10 @@
     </script>
 </head>
 
-<body class="bg-base text-primary font-sans antialiased h-full flex flex-col overflow-hidden" style="height: 100dvh; max-height: 100dvh;">
+<body class="bg-canvas text-primary font-sans antialiased h-full flex flex-col overflow-hidden" style="height: 100dvh; max-height: 100dvh;">
 
     <!-- Navigation Bar -->
-    <nav id="site-nav" class="shrink-0 bg-base max-w-7xl mx-auto w-full px-6 py-5 flex items-center justify-between border-b border-line"></nav>
+    <nav id="site-nav" class="shrink-0 bg-canvas max-w-7xl mx-auto w-full px-6 py-5 flex items-center justify-between border-b border-line"></nav>
 
     <main class="max-w-4xl mx-auto w-full px-3.5 sm:px-6 flex-1 flex flex-col min-h-0 py-2.5 sm:py-3.5">
         <!-- Chat Header -->
@@ -51,7 +51,7 @@
             <div class="flex items-center gap-3">
                 <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg border border-line bg-surface p-1 flex items-center justify-center shrink-0">
                     <img src="/assets/icons/tongan-pixelart.png" alt="Tongan AI" class="w-full h-full object-contain [image-rendering:pixelated]" style="image-rendering: pixelated;" />
-                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-base"></span>
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-canvas"></span>
                 </div>
                 <div>
                     <h1 class="text-lg sm:text-xl font-medium text-primary leading-tight">Ask AI</h1>
@@ -88,7 +88,7 @@
             </div>
 
             <!-- Suggested Chips -->
-            <div id="chat-page-chips" class="shrink-0 px-4 sm:px-6 py-2 border-t border-line bg-base"></div>
+            <div id="chat-page-chips" class="shrink-0 px-4 sm:px-6 py-2 border-t border-line bg-canvas"></div>
 
             <!-- Chat Input -->
             <form id="chat-page-form" class="shrink-0 p-2.5 sm:p-3 border-t border-line bg-surface flex items-end gap-2">
@@ -96,9 +96,9 @@
                     rows="1"
                     aria-label="Message input"
                     placeholder="Ask about my projects or background..."
-                    class="flex-1 bg-base border border-line rounded-lg px-3.5 py-2.5 text-base text-primary placeholder:text-muted focus:outline-none focus:border-muted transition-colors resize-none max-h-36 min-h-[42px] leading-relaxed"></textarea>
+                    class="flex-1 bg-canvas border border-line rounded-lg px-3.5 py-2.5 text-base text-primary placeholder:text-muted focus:outline-none focus:border-muted transition-colors resize-none max-h-36 min-h-[42px] leading-relaxed"></textarea>
                 <button type="submit" id="chat-page-send" aria-label="Send message" disabled
-                    class="h-[42px] px-3.5 rounded-lg bg-primary text-[var(--color-base)] hover:opacity-90 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center shrink-0">
+                    class="h-[42px] px-3.5 rounded-lg bg-primary text-canvas hover:opacity-90 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center shrink-0">
                     <svg id="chat-send-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                     <svg id="chat-stop-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
                 </button>

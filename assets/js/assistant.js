@@ -236,7 +236,7 @@
         width: 100%;
         height: 100%;
         border-radius: 9999px;
-        background-color: var(--color-base);
+        background-color: var(--color-canvas);
         border: 1px solid var(--color-line);
         padding: 1.5px;
         display: flex;
@@ -305,7 +305,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 12px 16px;
-        background-color: var(--color-base);
+        background-color: var(--color-canvas);
         border-bottom: 1px solid var(--color-line);
         user-select: none;
         flex-shrink: 0;
@@ -425,7 +425,7 @@
       }
       .tongan-msg-assistant-bubble {
         flex: 1;
-        background-color: var(--color-base);
+        background-color: var(--color-canvas);
         border: 1px solid var(--color-line);
         color: var(--color-primary);
         padding: 12px 14px;
@@ -534,7 +534,7 @@
         gap: 7px;
       }
       .tongan-chip-btn {
-        background-color: var(--color-base);
+        background-color: var(--color-canvas);
         border: 1px solid var(--color-line);
         color: var(--color-sub);
         font-size: 12.5px;
@@ -558,7 +558,7 @@
         align-items: center;
         gap: 8px;
         padding: 12px;
-        background-color: var(--color-base);
+        background-color: var(--color-canvas);
         border-top: 1px solid var(--color-line);
         flex-shrink: 0;
       }

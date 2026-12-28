@@ -69,7 +69,7 @@
     const inlineCodes = [];
     let processed = text.replace(/`([^`\n]+)`/g, (_, code) => {
       const idx = inlineCodes.length;
-      inlineCodes.push('<code class="px-1.5 py-0.5 bg-base border border-line rounded text-xs font-mono text-primary">' + code + '</code>');
+      inlineCodes.push('<code class="px-1.5 py-0.5 bg-canvas border border-line rounded text-xs font-mono text-primary">' + code + '</code>');
       return '@@INLINECODE' + idx + '@@';
     });
 
@@ -91,7 +91,7 @@
       const trimmedCode = code.replace(/\r?\n$/, '');
       const idx = codeBlocks.length;
       codeBlocks.push(
-        '<div class="code-block-wrapper my-3 last:mb-0 relative rounded-lg border border-line bg-base overflow-hidden">' +
+        '<div class="code-block-wrapper my-3 last:mb-0 relative rounded-lg border border-line bg-canvas overflow-hidden">' +
           '<div class="flex items-center justify-between px-3 py-1.5 bg-surface border-b border-line text-[11px] text-sub font-mono">' +
             '<span>' + language + '</span>' +
             '<button type="button" class="copy-code-btn hover:text-primary transition-colors flex items-center gap-1 cursor-pointer">' +
@@ -245,7 +245,7 @@
   function createCopyButton(textToCopy) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'copy-msg-btn text-xs text-muted hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer self-start py-0.5 px-2 rounded hover:bg-base border border-transparent hover:border-line';
+    btn.className = 'copy-msg-btn text-xs text-muted hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer self-start py-0.5 px-2 rounded hover:bg-canvas border border-transparent hover:border-line';
     btn.title = 'Copy response';
     btn.innerHTML = `
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
@@ -431,7 +431,7 @@
       sendBtn.disabled = false;
       sendBtn.setAttribute('aria-label', 'Stop generating');
       sendBtn.setAttribute('title', 'Stop generating');
-      sendBtn.classList.remove('bg-primary', 'text-[var(--color-base)]');
+      sendBtn.classList.remove('bg-primary', 'text-canvas');
       sendBtn.classList.add('bg-surface', 'border', 'border-line', 'text-primary', 'hover:border-muted');
       if (sendIcon) sendIcon.classList.add('hidden');
       if (stopIcon) stopIcon.classList.remove('hidden');
@@ -439,7 +439,7 @@
       sendBtn.setAttribute('aria-label', 'Send message');
       sendBtn.removeAttribute('title');
       sendBtn.classList.remove('bg-surface', 'border', 'border-line', 'text-primary', 'hover:border-muted');
-      sendBtn.classList.add('bg-primary', 'text-[var(--color-base)]');
+      sendBtn.classList.add('bg-primary', 'text-canvas');
       if (sendIcon) sendIcon.classList.remove('hidden');
       if (stopIcon) stopIcon.classList.add('hidden');
       updateSendButtonState();
