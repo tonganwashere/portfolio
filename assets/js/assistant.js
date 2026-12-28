@@ -1,171 +1,26 @@
 (function () {
   'use strict';
 
-  if (window.location.pathname.startsWith('/chat')) {
-    return;
-  }
+  if (window.location.pathname.startsWith('/chat')) return;
 
-  const API_ENDPOINT = window.TONGAN_API_URL || (['localhost', '127.0.0.1'].includes(location.hostname) ? '/api/chat' : 'https://portfolio-tongan.vercel.app/api/chat');
+  const chat = window.TonganChat;
+  if (!chat) return;
 
-  const WELCOME_MESSAGE = `Hey! I'm an **AI version of Tongan**. Feel free to ask me anything about my projects or background. What would you like to know?`;
-
-  const SUGGESTED_QUESTIONS = [
-    "What projects have you built?",
-    "Tell me about Bread & Blades",
-    "Tell me about your cats!"
-  ];
+  const CURSOR_HTML = '<span class="tongan-cursor"></span>';
+  const SEND_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+  const STOP_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>';
 
   let isOpen = false;
   let isGenerating = false;
-  let messages = [];
+  let messages = chat.loadHistory();
+  let autoScrollEnabled = true;
+  let isProgrammaticScroll = false;
+  let activeStream = null;
+  let lockedBodyScroll = false;
+  let prevBodyOverflow = '';
 
-  try {
-    const saved = sessionStorage.getItem('tongan_chat_history');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) messages = parsed;
-    }
-  } catch (e) {
-    messages = [];
-  }
-
-  function saveHistory() {
-    try {
-      sessionStorage.setItem('tongan_chat_history', JSON.stringify(messages));
-    } catch (e) {}
-  }
-
-  function escapeHtml(text) {
-    return text
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function formatInline(text) {
-    if (!text) return '';
-    const inlineCodes = [];
-    let processed = text.replace(/`([^`\n]+)`/g, (_, code) => {
-      const idx = inlineCodes.length;
-      inlineCodes.push('<code class="tongan-code-inline">' + code + '</code>');
-      return '@@INLINECODE' + idx + '@@';
-    });
-
-    processed = processed
-      .replace(/\*\*(.+?)\*\*/g, '<strong class="tongan-bold">$1</strong>')
-      .replace(/(?<!\*)\*([^*\s][^*]*?[^*\s]|\w)\*(?!\*)/g, '<em>$1</em>')
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"'<>]+|\/[^\s)"'<>]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="tongan-link">$1</a>');
-
-    return processed.replace(/@@INLINECODE(\d+)@@/g, (_, idx) => inlineCodes[Number(idx)] || '');
-  }
-
-  function renderMarkdown(text) {
-    if (!text) return '';
-    let raw = escapeHtml(text);
-
-    const codeBlocks = [];
-    raw = raw.replace(/```(?:[a-zA-Z0-9_-]+)?[ \t]*\r?\n([\s\S]*?)```/g, (_, code) => {
-      const idx = codeBlocks.length;
-      const trimmedCode = code.replace(/\r?\n$/, '');
-      codeBlocks.push('<pre class="tongan-code-block"><code>' + trimmedCode + '</code></pre>');
-      return '\n@@CODEBLOCK' + idx + '@@\n';
-    });
-
-    const lines = raw.split(/\r?\n/);
-    const out = [];
-    let currentList = null;
-    let paragraphLines = [];
-
-    function flushParagraph() {
-      if (paragraphLines.length > 0) {
-        out.push('<p>' + paragraphLines.map(formatInline).join('<br>') + '</p>');
-        paragraphLines = [];
-      }
-    }
-
-    function flushList() {
-      if (currentList) {
-        out.push('</' + currentList + '>');
-        currentList = null;
-      }
-    }
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-      const trimmed = line.trim();
-
-      if (!trimmed) {
-        flushParagraph();
-        flushList();
-        continue;
-      }
-
-      const codeBlockMatch = trimmed.match(/^@@CODEBLOCK(\d+)@@$/);
-      if (codeBlockMatch) {
-        flushParagraph();
-        flushList();
-        out.push(codeBlocks[Number(codeBlockMatch[1])] || '');
-        continue;
-      }
-
-      const headingMatch = trimmed.match(/^(#{1,3})\s+(.*)$/);
-      if (headingMatch) {
-        flushParagraph();
-        flushList();
-        const level = headingMatch[1].length;
-        const tag = level === 1 ? 'h2' : level === 2 ? 'h3' : 'h4';
-        out.push('<' + tag + ' class="tongan-' + tag + '">' + formatInline(headingMatch[2]) + '</' + tag + '>');
-        continue;
-      }
-
-      const ulMatch = line.match(/^\s*[-*]\s+(.*)$/);
-      if (ulMatch) {
-        flushParagraph();
-        if (currentList !== 'ul') {
-          flushList();
-          out.push('<ul class="tongan-list">');
-          currentList = 'ul';
-        }
-        out.push('<li>' + formatInline(ulMatch[1]) + '</li>');
-        continue;
-      }
-
-      const olMatch = line.match(/^\s*\d+\.\s+(.*)$/);
-      if (olMatch) {
-        flushParagraph();
-        if (currentList !== 'ol') {
-          flushList();
-          out.push('<ol class="tongan-list tongan-ol">');
-          currentList = 'ol';
-        }
-        out.push('<li>' + formatInline(olMatch[1]) + '</li>');
-        continue;
-      }
-
-      const quoteMatch = line.match(/^\s*&gt;\s*(.*)$/);
-      if (quoteMatch) {
-        flushParagraph();
-        flushList();
-        out.push('<blockquote class="tongan-blockquote">' + formatInline(quoteMatch[1]) + '</blockquote>');
-        continue;
-      }
-
-      if (/^\s*---+\s*$/.test(trimmed)) {
-        flushParagraph();
-        flushList();
-        out.push('<hr class="tongan-hr" />');
-        continue;
-      }
-
-      flushList();
-      paragraphLines.push(line);
-    }
-
-    flushParagraph();
-    flushList();
-
-    return out.join('');
+  function renderMd(text) {
+    return chat.renderMarkdown(text, 'widget');
   }
 
   function injectStyles() {
@@ -347,7 +202,7 @@
       .tongan-icon-btn {
         background: none;
         border: none;
-        padding: 6px;
+        padding: 8px;
         border-radius: 6px;
         color: var(--color-sub);
         cursor: pointer;
@@ -369,15 +224,12 @@
         display: flex;
         flex-direction: column;
         gap: 14px;
+        overscroll-behavior-y: contain;
         scrollbar-width: thin;
         scrollbar-color: var(--color-line) transparent;
       }
-      .tongan-chat-feed::-webkit-scrollbar {
-        width: 5px;
-      }
-      .tongan-chat-feed::-webkit-scrollbar-track {
-        background: transparent;
-      }
+      .tongan-chat-feed::-webkit-scrollbar { width: 5px; }
+      .tongan-chat-feed::-webkit-scrollbar-track { background: transparent; }
       .tongan-chat-feed::-webkit-scrollbar-thumb {
         background-color: var(--color-line);
         border-radius: 9999px;
@@ -425,6 +277,7 @@
       }
       .tongan-msg-assistant-bubble {
         flex: 1;
+        min-width: 0;
         background-color: var(--color-canvas);
         border: 1px solid var(--color-line);
         color: var(--color-primary);
@@ -433,14 +286,11 @@
         font-size: 13.5px;
         line-height: 1.55;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        overflow-wrap: anywhere;
       }
 
-      .tongan-msg-assistant-bubble p {
-        margin: 0 0 10px 0;
-      }
-      .tongan-msg-assistant-bubble p:last-child {
-        margin-bottom: 0;
-      }
+      .tongan-msg-assistant-bubble p { margin: 0 0 10px 0; }
+      .tongan-msg-assistant-bubble p:last-child { margin-bottom: 0; }
       .tongan-h2, .tongan-h3, .tongan-h4 {
         font-weight: 600;
         color: var(--color-primary);
@@ -450,40 +300,24 @@
       .tongan-h2 { font-size: 15px; }
       .tongan-h3 { font-size: 14px; }
       .tongan-h4 { font-size: 13.5px; }
-      .tongan-h2:first-child, .tongan-h3:first-child, .tongan-h4:first-child {
-        margin-top: 0;
-      }
-      .tongan-bold {
-        font-weight: 600;
-        color: var(--color-primary);
-      }
+      .tongan-h2:first-child, .tongan-h3:first-child, .tongan-h4:first-child { margin-top: 0; }
+      .tongan-bold { font-weight: 600; color: var(--color-primary); }
       .tongan-msg-assistant-bubble a {
         color: var(--color-primary);
         text-decoration: underline;
         text-underline-offset: 3px;
         transition: opacity 0.15s;
       }
-      .tongan-msg-assistant-bubble a:hover {
-        opacity: 0.75;
-      }
+      .tongan-msg-assistant-bubble a:hover { opacity: 0.75; }
       .tongan-list {
         margin: 6px 0 10px 0;
         padding-left: 20px;
         list-style-type: disc;
       }
-      .tongan-list.tongan-ol {
-        list-style-type: decimal;
-      }
-      .tongan-list:last-child {
-        margin-bottom: 0;
-      }
-      .tongan-list li {
-        margin-bottom: 4px;
-        line-height: 1.5;
-      }
-      .tongan-list li:last-child {
-        margin-bottom: 0;
-      }
+      .tongan-list.tongan-ol { list-style-type: decimal; }
+      .tongan-list:last-child { margin-bottom: 0; }
+      .tongan-list li { margin-bottom: 4px; line-height: 1.5; }
+      .tongan-list li:last-child { margin-bottom: 0; }
       .tongan-code-inline {
         background-color: var(--color-surface);
         border: 1px solid var(--color-line);
@@ -519,7 +353,6 @@
 
       .tongan-chips-section {
         padding: 4px 0 6px 36px;
-        transition: opacity 0.2s ease;
       }
       .tongan-chips-title {
         font-size: 11px;
@@ -538,11 +371,11 @@
         border: 1px solid var(--color-line);
         color: var(--color-sub);
         font-size: 12.5px;
-        padding: 7px 12px;
+        padding: 8px 12px;
         border-radius: 6px;
         cursor: pointer;
         text-align: left;
-        transition: all 0.15s ease;
+        transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
         line-height: 1.3;
         font-family: inherit;
         width: fit-content;
@@ -564,6 +397,7 @@
       }
       .tongan-chat-input {
         flex: 1;
+        min-width: 0;
         background-color: var(--color-surface);
         border: 1px solid var(--color-line);
         color: var(--color-primary);
@@ -571,20 +405,13 @@
         padding: 9px 12px;
         font-size: 13.5px;
         font-family: inherit;
-        outline: none;
         transition: border-color 0.15s;
       }
       @media (max-width: 640px) {
-        .tongan-chat-input {
-          font-size: 16px;
-        }
+        .tongan-chat-input { font-size: 16px; }
       }
-      .tongan-chat-input::placeholder {
-        color: var(--color-muted);
-      }
-      .tongan-chat-input:focus {
-        border-color: var(--color-muted);
-      }
+      .tongan-chat-input::placeholder { color: var(--color-muted); }
+      .tongan-chat-input:focus { border-color: var(--color-muted); }
       .tongan-send-btn {
         background-color: var(--color-surface);
         border: 1px solid var(--color-line);
@@ -595,7 +422,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.15s;
+        transition: color 0.15s, border-color 0.15s;
+        flex-shrink: 0;
       }
       .tongan-send-btn:hover:not(:disabled) {
         color: var(--color-primary);
@@ -617,6 +445,9 @@
         border-top: 1px solid var(--color-line);
         user-select: none;
         flex-shrink: 0;
+      }
+      @media (max-width: 640px), (hover: none) {
+        .tongan-footer-hint { display: none; }
       }
 
       .tongan-loading-dots {
@@ -652,8 +483,262 @@
         0%, 100% { opacity: 1; }
         50% { opacity: 0; }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .tongan-chat-window,
+        .tongan-dot,
+        .tongan-cursor {
+          animation: none !important;
+        }
+        .tongan-trigger-btn {
+          transition: none !important;
+        }
+      }
     `;
     document.head.appendChild(style);
+  }
+
+  function welcomeMarkup() {
+    return `
+      <div class="tongan-msg-assistant">
+        <div class="tongan-msg-assistant-avatar">
+          <img src="/assets/icons/tongan-pixelart.png" width="26" height="26" alt="" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
+        </div>
+        <div class="tongan-msg-assistant-bubble">
+          ${renderMd(chat.WELCOME_MESSAGE)}
+        </div>
+      </div>
+      <div id="tongan-chips-container" class="tongan-chips-section">
+        <p class="tongan-chips-title">Suggested Questions</p>
+        <div class="tongan-chips-wrap">
+          ${chat.SUGGESTED_QUESTIONS.map((q) => `<button type="button" class="tongan-chip-btn">${chat.escapeHtml(q)}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function syncBodyScrollLock() {
+    const mobile = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+    if (isOpen && mobile && !lockedBodyScroll) {
+      prevBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      lockedBodyScroll = true;
+    } else if ((!isOpen || !mobile) && lockedBodyScroll) {
+      document.body.style.overflow = prevBodyOverflow;
+      lockedBodyScroll = false;
+    }
+  }
+
+  function setGeneratingState(generating) {
+    isGenerating = generating;
+    const sendBtn = document.getElementById('tongan-send-btn');
+    if (!sendBtn) return;
+    if (generating) {
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = STOP_ICON;
+      sendBtn.setAttribute('aria-label', 'Stop generating');
+      sendBtn.setAttribute('title', 'Stop generating');
+    } else {
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = SEND_ICON;
+      sendBtn.setAttribute('aria-label', 'Send message');
+      sendBtn.removeAttribute('title');
+    }
+  }
+
+  function stopGeneration(discard) {
+    if (!activeStream) {
+      if (isGenerating) setGeneratingState(false);
+      return;
+    }
+    const stream = activeStream;
+    activeStream = null;
+
+    if (discard) {
+      stream.discarded = true;
+    } else {
+      stream.abortedByUser = true;
+    }
+
+    if (stream.rafId) {
+      cancelAnimationFrame(stream.rafId);
+      stream.rafId = null;
+    }
+    stream.controller.abort();
+
+    if (!discard) {
+      stream.finalize(false);
+    }
+    setGeneratingState(false);
+  }
+
+  function scrollToBottom(force) {
+    const feed = document.getElementById('tongan-messages-feed');
+    if (!feed) return;
+    if (force) autoScrollEnabled = true;
+    if (autoScrollEnabled) {
+      isProgrammaticScroll = true;
+      feed.scrollTop = feed.scrollHeight;
+      requestAnimationFrame(() => {
+        isProgrammaticScroll = false;
+      });
+    }
+  }
+
+  function appendMessageUI(role, content) {
+    const feed = document.getElementById('tongan-messages-feed');
+    if (!feed) return null;
+
+    const wrapper = document.createElement('div');
+    if (role === 'user') {
+      wrapper.className = 'tongan-msg-user-wrap';
+      wrapper.innerHTML = `<div class="tongan-msg-user">${chat.escapeHtml(content).replace(/\r?\n/g, '<br>')}</div>`;
+    } else {
+      wrapper.className = 'tongan-msg-assistant';
+      wrapper.innerHTML = `
+        <div class="tongan-msg-assistant-avatar">
+          <img src="/assets/icons/tongan-pixelart.png" width="26" height="26" alt="" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
+        </div>
+        <div class="tongan-msg-assistant-bubble">${renderMd(content)}</div>
+      `;
+    }
+
+    feed.appendChild(wrapper);
+    scrollToBottom(true);
+    return wrapper;
+  }
+
+  function bindChipButtons(parent) {
+    const btns = (parent || document).querySelectorAll('.tongan-chip-btn');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!isGenerating) handleUserInput(btn.textContent.trim());
+      });
+    });
+  }
+
+  async function handleUserInput(rawQuery) {
+    const query = rawQuery.slice(0, chat.MAX_INPUT_LENGTH).trim();
+    if (!query || isGenerating) return;
+
+    const chipsContainer = document.getElementById('tongan-chips-container');
+    if (chipsContainer) chipsContainer.style.display = 'none';
+
+    const userMsg = { role: 'user', content: query };
+    messages.push(userMsg);
+    appendMessageUI('user', query);
+
+    setGeneratingState(true);
+
+    const feed = document.getElementById('tongan-messages-feed');
+    const assistantBubble = document.createElement('div');
+    assistantBubble.className = 'tongan-msg-assistant';
+    assistantBubble.innerHTML = `
+      <div class="tongan-msg-assistant-avatar">
+        <img src="/assets/icons/tongan-pixelart.png" width="26" height="26" alt="" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
+      </div>
+      <div class="tongan-msg-assistant-bubble">
+        <div class="tongan-loading-dots" aria-label="Loading response">
+          <span class="tongan-dot"></span>
+          <span class="tongan-dot"></span>
+          <span class="tongan-dot"></span>
+        </div>
+      </div>
+    `;
+    feed.appendChild(assistantBubble);
+    scrollToBottom(true);
+
+    const bubbleContainer = assistantBubble.querySelector('.tongan-msg-assistant-bubble');
+    let fullResponse = '';
+
+    const stream = {
+      controller: new AbortController(),
+      abortedByUser: false,
+      discarded: false,
+      finalized: false,
+      rafId: null,
+      finalize: null
+    };
+    activeStream = stream;
+
+    function dropPendingUserTurn() {
+      if (messages[messages.length - 1] === userMsg) {
+        messages.pop();
+      }
+    }
+
+    function finalize(fallbackOnEmpty) {
+      if (stream.finalized || stream.discarded) return;
+      stream.finalized = true;
+      if (stream.rafId) {
+        cancelAnimationFrame(stream.rafId);
+        stream.rafId = null;
+      }
+
+      if (fullResponse) {
+        bubbleContainer.innerHTML = renderMd(fullResponse);
+        messages.push({ role: 'assistant', content: fullResponse });
+        chat.saveHistory(messages);
+      } else if (fallbackOnEmpty) {
+        bubbleContainer.innerHTML = renderMd(chat.FALLBACK_EMPTY_REPLY);
+        messages.push({ role: 'assistant', content: chat.FALLBACK_EMPTY_REPLY });
+        chat.saveHistory(messages);
+      } else {
+        dropPendingUserTurn();
+        assistantBubble.remove();
+      }
+      scrollToBottom(false);
+    }
+
+    stream.finalize = finalize;
+
+    function scheduleRender() {
+      if (stream.rafId || stream.finalized || stream.discarded) return;
+      stream.rafId = requestAnimationFrame(() => {
+        stream.rafId = null;
+        if (stream.finalized || stream.discarded) return;
+        bubbleContainer.innerHTML = chat.attachCursor(renderMd(fullResponse), CURSOR_HTML);
+        scrollToBottom(false);
+      });
+    }
+
+    try {
+      await chat.streamChat(messages, {
+        signal: stream.controller.signal,
+        onChunk: (chunk) => {
+          if (stream.discarded || stream.abortedByUser) return;
+          fullResponse += chunk;
+          scheduleRender();
+        }
+      });
+
+      if (stream.discarded || stream.abortedByUser) return;
+      finalize(true);
+      if (activeStream === stream) {
+        activeStream = null;
+        setGeneratingState(false);
+      }
+    } catch (err) {
+      if (stream.discarded || stream.abortedByUser) return;
+      if (activeStream === stream) {
+        activeStream = null;
+        setGeneratingState(false);
+      }
+
+      if (fullResponse) {
+        finalize(false);
+        return;
+      }
+
+      if (stream.rafId) {
+        cancelAnimationFrame(stream.rafId);
+        stream.rafId = null;
+      }
+      stream.finalized = true;
+      dropPendingUserTurn();
+      bubbleContainer.innerHTML = renderMd(chat.formatError(err));
+      scrollToBottom(false);
+    }
   }
 
   function createChatWidget() {
@@ -661,76 +746,59 @@
 
     const container = document.createElement('div');
     container.id = 'tongan-assistant-root';
-
     container.innerHTML = `
-      <div id="tongan-chat-window" class="tongan-chat-window">
+      <div id="tongan-chat-window" class="tongan-chat-window" role="dialog" aria-label="Tongan AI chat">
         <div class="tongan-chat-header">
           <div class="tongan-chat-header-title">
             <div class="tongan-header-avatar-box">
               <div class="tongan-header-avatar">
-                <img src="/assets/icons/tongan-pixelart.png" alt="Tongan AI" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
+                <img src="/assets/icons/tongan-pixelart.png" width="34" height="34" alt="" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
               </div>
               <span class="tongan-status-dot"></span>
             </div>
             <span class="tongan-header-title-text">Tongan AI</span>
           </div>
-          
+
           <div class="tongan-header-actions">
-            <button type="button" id="tongan-clear-btn" class="tongan-icon-btn" title="Reset Conversation">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            <button type="button" id="tongan-clear-btn" class="tongan-icon-btn" title="Reset conversation" aria-label="Reset conversation">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
             </button>
-            <button type="button" id="tongan-close-btn" class="tongan-icon-btn" title="Close">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <button type="button" id="tongan-close-btn" class="tongan-icon-btn" title="Close" aria-label="Close chat">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
         </div>
 
-        <div id="tongan-messages-feed" class="tongan-chat-feed">
-          <div class="tongan-msg-assistant">
-            <div class="tongan-msg-assistant-avatar">
-              <img src="/assets/icons/tongan-pixelart.png" alt="" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
-            </div>
-            <div class="tongan-msg-assistant-bubble">
-              ${renderMarkdown(WELCOME_MESSAGE)}
-            </div>
-          </div>
-
-          <div id="tongan-chips-container" class="tongan-chips-section">
-            <p class="tongan-chips-title">Suggested Questions</p>
-            <div class="tongan-chips-wrap">
-              ${SUGGESTED_QUESTIONS.map(q => `
-                <button type="button" class="tongan-chip-btn">
-                  ${q}
-                </button>
-              `).join('')}
-            </div>
-          </div>
+        <div id="tongan-messages-feed" class="tongan-chat-feed" role="log" aria-live="polite" aria-label="Chat messages">
+          ${welcomeMarkup()}
         </div>
 
         <form id="tongan-chat-form" class="tongan-chat-input-bar">
-          <input type="text" id="tongan-chat-input" 
-                 placeholder="Ask me anything..." 
+          <input type="text" id="tongan-chat-input"
+                 maxlength="${chat.MAX_INPUT_LENGTH}"
+                 aria-label="Message input"
+                 placeholder="Ask me anything..."
                  autocomplete="off"
                  class="tongan-chat-input" />
-          <button type="submit" id="tongan-send-btn" 
-                  aria-label="Send message"
-                  class="tongan-send-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <button type="submit" id="tongan-send-btn" aria-label="Send message" class="tongan-send-btn">
+            ${SEND_ICON}
           </button>
         </form>
 
         <div class="tongan-chat-footer">
           <span>Ask about my code or life</span>
-          <span>Esc to close</span>
+          <span class="tongan-footer-hint">Esc to close</span>
         </div>
       </div>
 
       <button type="button" id="tongan-trigger-btn"
               aria-label="Ask AI"
+              aria-expanded="false"
+              aria-controls="tongan-chat-window"
               class="tongan-trigger-btn">
         <div class="tongan-avatar-box">
           <div class="tongan-trigger-avatar">
-            <img src="/assets/icons/tongan-pixelart.png" alt="Tongan AI" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
+            <img src="/assets/icons/tongan-pixelart.png" width="32" height="32" alt="" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
           </div>
           <span class="tongan-status-dot"></span>
         </div>
@@ -749,113 +817,83 @@
     const chatWindow = document.getElementById('tongan-chat-window');
     const form = document.getElementById('tongan-chat-form');
     const input = document.getElementById('tongan-chat-input');
-    const chipsContainer = document.getElementById('tongan-chips-container');
+    const feed = document.getElementById('tongan-messages-feed');
 
     function toggleChat(forceState) {
-      isOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+      const next = typeof forceState === 'boolean' ? forceState : !isOpen;
+      if (next === isOpen) return;
+      isOpen = next;
+      triggerBtn.setAttribute('aria-expanded', String(isOpen));
       if (isOpen) {
         chatWindow.style.display = 'flex';
         triggerBtn.style.display = 'none';
+        syncBodyScrollLock();
         input.focus();
         scrollToBottom(true);
       } else {
         chatWindow.style.display = 'none';
         triggerBtn.style.display = 'flex';
+        syncBodyScrollLock();
+        triggerBtn.focus();
       }
     }
 
-    triggerBtn.addEventListener('click', () => toggleChat());
+    triggerBtn.addEventListener('click', () => toggleChat(true));
     closeBtn.addEventListener('click', () => toggleChat(false));
-
-    function bindChipButtons(parent) {
-      const btns = (parent || document).querySelectorAll('.tongan-chip-btn');
-      btns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          handleUserInput(btn.textContent.trim());
-        });
-      });
-    }
+    window.addEventListener('resize', syncBodyScrollLock, { passive: true });
 
     clearBtn.addEventListener('click', () => {
-      if (isGenerating) return;
+      if (isGenerating || activeStream) stopGeneration(true);
       messages = [];
-      saveHistory();
+      chat.saveHistory(messages);
       autoScrollEnabled = true;
-      const feed = document.getElementById('tongan-messages-feed');
-      feed.innerHTML = `
-        <div class="tongan-msg-assistant">
-          <div class="tongan-msg-assistant-avatar">
-            <img src="/assets/icons/tongan-pixelart.png" alt="" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
-          </div>
-          <div class="tongan-msg-assistant-bubble">
-            ${renderMarkdown(WELCOME_MESSAGE)}
-          </div>
-        </div>
-        <div id="tongan-chips-container" class="tongan-chips-section">
-          <p class="tongan-chips-title">Suggested Questions</p>
-          <div class="tongan-chips-wrap">
-            ${SUGGESTED_QUESTIONS.map(q => `
-              <button type="button" class="tongan-chip-btn">
-                ${q}
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `;
+      feed.innerHTML = welcomeMarkup();
       bindChipButtons(feed);
+      input.focus();
     });
 
-    const feed = document.getElementById('tongan-messages-feed');
     if (feed) {
       feed.addEventListener('wheel', (e) => {
         if (e.deltaY < 0) {
           autoScrollEnabled = false;
-        } else {
-          const distanceToBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight;
-          if (distanceToBottom <= 40) {
-            autoScrollEnabled = true;
-          }
+        } else if (feed.scrollHeight - feed.scrollTop - feed.clientHeight <= 40) {
+          autoScrollEnabled = true;
         }
       }, { passive: true });
 
       let touchStartY = 0;
       feed.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches[0]) {
-          touchStartY = e.touches[0].clientY;
-        }
+        if (e.touches && e.touches[0]) touchStartY = e.touches[0].clientY;
       }, { passive: true });
 
       feed.addEventListener('touchmove', (e) => {
         if (e.touches && e.touches[0]) {
-          const touchY = e.touches[0].clientY;
-          if (touchY > touchStartY + 10) {
+          if (e.touches[0].clientY > touchStartY + 10) {
             autoScrollEnabled = false;
-          } else {
-            const distanceToBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight;
-            if (distanceToBottom <= 40) {
-              autoScrollEnabled = true;
-            }
+          } else if (feed.scrollHeight - feed.scrollTop - feed.clientHeight <= 40) {
+            autoScrollEnabled = true;
           }
         }
       }, { passive: true });
 
       feed.addEventListener('scroll', () => {
         if (isProgrammaticScroll) return;
-        const distanceToBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight;
-        if (distanceToBottom > 120) {
-          autoScrollEnabled = false;
-        } else if (distanceToBottom <= 40) {
-          autoScrollEnabled = true;
-        }
+        const dist = feed.scrollHeight - feed.scrollTop - feed.clientHeight;
+        if (dist > 120) autoScrollEnabled = false;
+        else if (dist <= 40) autoScrollEnabled = true;
       }, { passive: true });
     }
 
-    bindChipButtons();
+    bindChipButtons(feed);
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (isGenerating) {
+        stopGeneration(false);
+        return;
+      }
       const text = input.value.trim();
-      if (!text || isGenerating) return;
+      if (!text) return;
       input.value = '';
       handleUserInput(text);
     });
@@ -867,306 +905,9 @@
     });
 
     if (messages.length > 0) {
+      const chipsContainer = document.getElementById('tongan-chips-container');
       if (chipsContainer) chipsContainer.style.display = 'none';
-      messages.forEach(msg => appendMessageUI(msg.role, msg.content));
-    }
-  }
-
-  let autoScrollEnabled = true;
-  let isProgrammaticScroll = false;
-
-  function scrollToBottom(force = false) {
-    const feed = document.getElementById('tongan-messages-feed');
-    if (!feed) return;
-    if (force) {
-      autoScrollEnabled = true;
-    }
-    if (autoScrollEnabled) {
-      isProgrammaticScroll = true;
-      feed.scrollTop = feed.scrollHeight;
-      requestAnimationFrame(() => {
-        isProgrammaticScroll = false;
-      });
-    }
-  }
-
-  function attachCursor(html) {
-    if (!html) return '<span class="tongan-cursor"></span>';
-    const lastP = html.lastIndexOf('</p>');
-    const lastLi = html.lastIndexOf('</li>');
-    const lastBlockquote = html.lastIndexOf('</blockquote>');
-    const lastCode = html.lastIndexOf('</code>');
-    const targetIdx = Math.max(lastP, lastLi, lastBlockquote, lastCode);
-    if (targetIdx !== -1) {
-      return html.slice(0, targetIdx) + '<span class="tongan-cursor"></span>' + html.slice(targetIdx);
-    }
-    return html + '<span class="tongan-cursor"></span>';
-  }
-
-  class TypewriterStreamer {
-    constructor(bubbleContainer) {
-      this.container = bubbleContainer;
-      this.targetText = '';
-      this.displayedLength = 0;
-      this.isStreamDone = false;
-      this.timer = null;
-      this.resolvePromise = null;
-      this.completionPromise = new Promise(resolve => {
-        this.resolvePromise = resolve;
-      });
-      this.tick = this.tick.bind(this);
-      this.onVisibilityChange = this.onVisibilityChange.bind(this);
-    }
-
-    start() {
-      this.container.innerHTML = '<span class="tongan-cursor"></span>';
-      this.timer = setInterval(this.tick, 16);
-      document.addEventListener('visibilitychange', this.onVisibilityChange);
-    }
-
-    onVisibilityChange() {
-      if (document.hidden && this.isStreamDone) {
-        this.stop();
-      }
-    }
-
-    append(chunk) {
-      this.targetText += chunk;
-    }
-
-    finishStream() {
-      this.isStreamDone = true;
-      if (document.hidden) {
-        this.stop();
-      }
-    }
-
-    tick() {
-      const remaining = this.targetText.length - this.displayedLength;
-
-      if (remaining > 0) {
-        let step = 1;
-        if (this.isStreamDone) {
-          step = Math.max(step, Math.ceil(remaining / 3));
-        } else if (remaining > 120) {
-          step = Math.ceil(remaining / 8);
-        } else if (remaining > 50) {
-          step = 3;
-        } else if (remaining > 20) {
-          step = 2;
-        } else {
-          step = 1;
-        }
-
-        this.displayedLength = Math.min(this.targetText.length, this.displayedLength + step);
-        const partial = this.targetText.slice(0, this.displayedLength);
-        try {
-          this.container.innerHTML = attachCursor(renderMarkdown(partial));
-        } catch (e) {
-          this.container.textContent = partial;
-        }
-        scrollToBottom();
-      } else if (this.isStreamDone) {
-        this.stop();
-      }
-    }
-
-    stop() {
-      document.removeEventListener('visibilitychange', this.onVisibilityChange);
-      if (this.timer) {
-        clearInterval(this.timer);
-        this.timer = null;
-      }
-      this.displayedLength = this.targetText.length;
-      try {
-        this.container.innerHTML = renderMarkdown(this.targetText);
-      } catch (e) {
-        this.container.textContent = this.targetText;
-      }
-      if (autoScrollEnabled) {
-        scrollToBottom(true);
-      }
-      if (this.resolvePromise) {
-        this.resolvePromise(this.targetText);
-        this.resolvePromise = null;
-      }
-    }
-
-    waitUntilDone() {
-      return this.completionPromise;
-    }
-  }
-
-  function appendMessageUI(role, content) {
-    const feed = document.getElementById('tongan-messages-feed');
-    if (!feed) return null;
-
-    const wrapper = document.createElement('div');
-
-    if (role === 'user') {
-      wrapper.className = 'tongan-msg-user-wrap';
-      wrapper.innerHTML = `
-        <div class="tongan-msg-user">
-          ${escapeHtml(content).replace(/\r?\n/g, '<br>')}
-        </div>
-      `;
-    } else {
-      wrapper.className = 'tongan-msg-assistant';
-      wrapper.innerHTML = `
-        <div class="tongan-msg-assistant-avatar">
-          <img src="/assets/icons/tongan-pixelart.png" alt="" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
-        </div>
-        <div class="tongan-msg-assistant-bubble">
-          ${renderMarkdown(content)}
-        </div>
-      `;
-    }
-
-    feed.appendChild(wrapper);
-    scrollToBottom(true);
-    return wrapper;
-  }
-
-  async function handleUserInput(query) {
-    if (isGenerating || !query) return;
-
-    const chipsContainer = document.getElementById('tongan-chips-container');
-    if (chipsContainer) {
-      chipsContainer.style.display = 'none';
-    }
-
-    messages.push({ role: 'user', content: query });
-    appendMessageUI('user', query);
-    saveHistory();
-
-    isGenerating = true;
-    const sendBtn = document.getElementById('tongan-send-btn');
-    if (sendBtn) sendBtn.disabled = true;
-
-    const feed = document.getElementById('tongan-messages-feed');
-    const assistantBubble = document.createElement('div');
-    assistantBubble.className = 'tongan-msg-assistant';
-    assistantBubble.innerHTML = `
-      <div class="tongan-msg-assistant-avatar">
-        <img src="/assets/icons/tongan-pixelart.png" alt="" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;" />
-      </div>
-      <div class="tongan-msg-assistant-bubble">
-        <div class="tongan-loading-dots">
-          <span class="tongan-dot"></span>
-          <span class="tongan-dot"></span>
-          <span class="tongan-dot"></span>
-        </div>
-      </div>
-    `;
-    feed.appendChild(assistantBubble);
-    scrollToBottom(true);
-
-    const bubbleContainer = assistantBubble.querySelector('.tongan-msg-assistant-bubble');
-    let typewriter = null;
-    let fullResponse = '';
-    const controller = new AbortController();
-    let streamTimer = setTimeout(() => controller.abort(), 25000);
-
-    try {
-      const response = await fetch(API_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({ messages: messages.slice(-6) })
-      });
-
-      if (!response.ok) {
-        let errMsg = `AI service returned ${response.status}`;
-        try {
-          const errData = await response.json();
-          if (errData && errData.error) errMsg = errData.error;
-        } catch (e) {}
-        throw new Error(errMsg);
-      }
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = '';
-
-      function handleDataLine(line) {
-        if (!line.startsWith('data: ')) return;
-        const dataStr = line.slice(6).trim();
-        if (dataStr === '[DONE]') return;
-
-        let parsed = null;
-        try {
-          parsed = JSON.parse(dataStr);
-        } catch (e) {}
-
-        if (parsed) {
-          if (parsed.error) {
-            throw new Error(parsed.error);
-          }
-          if (parsed.text) {
-            if (!typewriter) {
-              bubbleContainer.innerHTML = '';
-              typewriter = new TypewriterStreamer(bubbleContainer);
-              typewriter.start();
-            }
-            typewriter.append(parsed.text);
-          }
-        }
-      }
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        clearTimeout(streamTimer);
-        streamTimer = setTimeout(() => controller.abort(), 20000);
-
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\n');
-        buffer = lines.pop() || '';
-
-        for (const line of lines) {
-          handleDataLine(line);
-        }
-      }
-
-      clearTimeout(streamTimer);
-      buffer += decoder.decode();
-      if (buffer && buffer.trim()) {
-        handleDataLine(buffer.trim());
-      }
-
-      if (!typewriter) {
-        fullResponse = "I am not sure how to respond to that, but feel free to reach out to me directly on Telegram [@tonganwashere](https://t.me/tonganwashere)!";
-        bubbleContainer.innerHTML = renderMarkdown(fullResponse);
-      } else {
-        typewriter.finishStream();
-        fullResponse = await typewriter.waitUntilDone();
-      }
-
-      messages.push({ role: 'assistant', content: fullResponse });
-      saveHistory();
-
-    } catch (err) {
-      clearTimeout(streamTimer);
-      console.error('AI chat error:', err);
-      if (typewriter) {
-        typewriter.stop();
-      }
-      let displayError = '';
-      if (!navigator.onLine) {
-        displayError = "It looks like you're offline. Please check your internet connection and try again!";
-      } else if (err && err.name === 'AbortError') {
-        displayError = "The request timed out. Please try sending your message again in a moment!";
-      } else if (err && err.message && !err.message.includes('Failed to fetch') && !err.message.includes('AI service returned')) {
-        displayError = err.message;
-      } else {
-        displayError = "I couldn't reach the AI service right now. Please try again in a moment, or reach out to me directly on Telegram [@tonganwashere](https://t.me/tonganwashere)!";
-      }
-      bubbleContainer.innerHTML = renderMarkdown(displayError);
-    } finally {
-      clearTimeout(streamTimer);
-      isGenerating = false;
-      if (sendBtn) sendBtn.disabled = false;
-      scrollToBottom(false);
+      messages.forEach((msg) => appendMessageUI(msg.role, msg.content));
     }
   }
 
@@ -1175,5 +916,4 @@
   } else {
     createChatWidget();
   }
-
 })();

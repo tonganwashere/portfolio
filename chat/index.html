@@ -56,7 +56,7 @@
         <div class="shrink-0 flex items-center justify-between gap-3 pb-2.5 mb-1.5 reveal">
             <div class="flex items-center gap-3">
                 <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg border border-line bg-surface p-1 flex items-center justify-center shrink-0">
-                    <img src="/assets/icons/tongan-pixelart.png" alt="Tongan AI" class="w-full h-full object-contain [image-rendering:pixelated]" style="image-rendering: pixelated;" />
+                    <img src="/assets/icons/tongan-pixelart.png" width="44" height="44" alt="Tongan AI" class="w-full h-full object-contain [image-rendering:pixelated]" />
                     <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-canvas"></span>
                 </div>
                 <div>
@@ -66,9 +66,9 @@
             </div>
 
             <button type="button" id="chat-page-clear"
-                class="text-xs text-sub hover:text-primary transition-colors duration-150 flex items-center gap-1.5 cursor-pointer px-2.5 py-1.5 rounded-md hover:bg-surface border border-transparent hover:border-line"
+                class="whitespace-nowrap shrink-0 text-xs text-sub hover:text-primary transition-colors duration-150 flex items-center gap-1.5 cursor-pointer px-2.5 py-2 sm:py-1.5 rounded-md hover:bg-surface border border-transparent hover:border-line"
                 title="Reset conversation">
-                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
                 <span>Reset Chat</span>
             </button>
         </div>
@@ -88,7 +88,7 @@
                 <!-- Scroll Button -->
                 <button id="chat-scroll-btn" type="button" aria-label="Scroll to bottom"
                     class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-surface border border-line shadow-md text-xs font-medium text-primary hover:border-muted transition-all duration-150 items-center gap-1.5 z-20 cursor-pointer backdrop-blur-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
                     <span>Scroll to bottom</span>
                 </button>
             </div>
@@ -100,13 +100,14 @@
             <form id="chat-page-form" class="shrink-0 p-2.5 sm:p-3 border-t border-line bg-surface flex items-end gap-2">
                 <textarea id="chat-page-input"
                     rows="1"
+                    maxlength="600"
                     aria-label="Message input"
-                    placeholder="Ask about my projects or background..."
-                    class="flex-1 bg-canvas border border-line rounded-lg px-3.5 py-2.5 text-base text-primary placeholder:text-muted focus:outline-none focus:border-muted transition-colors resize-none max-h-36 min-h-[42px] leading-relaxed"></textarea>
+                    placeholder="Ask about my projects..."
+                    class="flex-1 bg-canvas border border-line rounded-lg px-3.5 py-2.5 text-base text-primary placeholder:text-muted focus:border-muted transition-colors resize-none max-h-36 min-h-[42px] leading-relaxed"></textarea>
                 <button type="submit" id="chat-page-send" aria-label="Send message" disabled
                     class="h-[42px] px-3.5 rounded-lg bg-primary text-canvas hover:opacity-90 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center shrink-0">
-                    <svg id="chat-send-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                    <svg id="chat-stop-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                    <svg aria-hidden="true" id="chat-send-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    <svg aria-hidden="true" id="chat-stop-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
                 </button>
             </form>
         </div>
@@ -125,6 +126,7 @@
     <script src="/assets/js/pixel-font.js"></script>
     <script src="/assets/js/animations.js"></script>
     <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/chat-core.js"></script>
     <script src="/assets/js/chat-page.js"></script>
 </body>
 
