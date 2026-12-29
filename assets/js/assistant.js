@@ -411,7 +411,10 @@
         .tongan-chat-input { font-size: 16px; }
       }
       .tongan-chat-input::placeholder { color: var(--color-muted); }
-      .tongan-chat-input:focus { border-color: var(--color-muted); }
+      .tongan-chat-input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+      }
       .tongan-send-btn {
         background-color: var(--color-surface);
         border: 1px solid var(--color-line);
@@ -452,36 +455,37 @@
 
       .tongan-loading-dots {
         display: inline-flex;
-        gap: 4px;
+        gap: 5px;
         align-items: center;
-        padding: 4px 0;
+        padding: 5px 2px;
       }
       .tongan-dot {
-        width: 5px;
-        height: 5px;
+        width: 7px;
+        height: 7px;
         border-radius: 9999px;
-        background-color: var(--color-muted);
-        animation: tonganBounce 1.2s infinite ease-in-out;
+        background-color: var(--color-primary);
+        animation: tonganBounce 1.1s infinite ease-in-out;
       }
-      .tongan-dot:nth-child(2) { animation-delay: 0.2s; }
-      .tongan-dot:nth-child(3) { animation-delay: 0.4s; }
+      .tongan-dot:nth-child(2) { animation-delay: 0.16s; }
+      .tongan-dot:nth-child(3) { animation-delay: 0.32s; }
       @keyframes tonganBounce {
-        0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-        40% { transform: scale(1.1); opacity: 1; }
+        0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+        40% { transform: translateY(-4px); opacity: 1; }
       }
 
       .tongan-cursor {
         display: inline-block;
-        width: 2px;
+        width: 6px;
         height: 1.05em;
+        border-radius: 1.5px;
         background-color: var(--color-primary);
-        margin-left: 2px;
-        vertical-align: -0.12em;
-        animation: tonganCursorBlink 0.75s infinite;
+        margin-left: 3px;
+        vertical-align: -0.15em;
+        animation: tonganCursorBlink 0.8s infinite;
       }
       @keyframes tonganCursorBlink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0.15; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -786,7 +790,7 @@
         </form>
 
         <div class="tongan-chat-footer">
-          <span>Ask about my code or life</span>
+          <span>Ask about my code or life :)</span>
           <span class="tongan-footer-hint">Esc to close</span>
         </div>
       </div>

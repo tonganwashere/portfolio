@@ -4,7 +4,8 @@
   const chat = window.TonganChat;
   if (!chat) return;
 
-  const CURSOR_HTML = '<span class="inline-block w-[2px] h-[1.05em] bg-primary ml-[2px] align-[-0.12em] animate-pulse"></span>';
+  const CURSOR_HTML = '<span class="chat-cursor" aria-hidden="true"></span>';
+  const TYPING_HTML = '<div class="chat-typing" role="status" aria-label="Thinking"><span class="chat-typing-dot"></span><span class="chat-typing-dot"></span><span class="chat-typing-dot"></span></div>';
   const COPY_CODE_HTML =
     '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span>';
   const COPIED_CODE_HTML =
@@ -145,7 +146,7 @@
       wrap.innerHTML = `
         ${assistantAvatarMarkup()}
         <div class="chat-bubble-container flex-1 min-w-0 max-w-[92%] sm:max-w-[88%] flex flex-col gap-1.5">
-          <div class="chat-bubble-content px-4 py-3 rounded-lg bg-canvas border border-line text-primary text-sm sm:text-base leading-relaxed break-words shadow-xs">
+          <div class="chat-bubble-content w-fit max-w-full px-4 py-3 rounded-lg bg-canvas border border-line text-primary text-sm sm:text-base leading-relaxed break-words shadow-xs">
             ${renderMd(text)}
           </div>
           <div class="msg-action-bar px-0.5"></div>
@@ -274,9 +275,15 @@
   function autoResizeInput() {
     const input = document.getElementById('chat-page-input');
     if (!input) return;
-    input.style.height = 'auto';
-    const newH = Math.min(Math.max(input.scrollHeight, 42), 144);
-    input.style.height = newH + 'px';
+    input.style.height = '';
+    if (!input.value) {
+      input.style.overflowY = 'hidden';
+      return;
+    }
+    const borderH = input.offsetHeight - input.clientHeight;
+    const targetH = input.scrollHeight + borderH;
+    input.style.height = Math.min(targetH, 144) + 'px';
+    input.style.overflowY = targetH > 144 ? 'auto' : 'hidden';
   }
 
   async function handleSend(rawText) {
@@ -308,8 +315,8 @@
     wrap.innerHTML = `
       ${assistantAvatarMarkup()}
       <div class="chat-bubble-container flex-1 min-w-0 max-w-[92%] sm:max-w-[88%] flex flex-col gap-1.5">
-        <div class="chat-bubble-content px-4 py-3 rounded-lg bg-canvas border border-line text-primary text-sm sm:text-base leading-relaxed break-words shadow-xs">
-          ${CURSOR_HTML}
+        <div class="chat-bubble-content w-fit max-w-full px-4 py-3 rounded-lg bg-canvas border border-line text-primary text-sm sm:text-base leading-relaxed break-words shadow-xs">
+          ${TYPING_HTML}
         </div>
         <div class="msg-action-bar px-0.5"></div>
       </div>
@@ -485,6 +492,7 @@
     const clearBtn = document.getElementById('chat-page-clear');
 
     if (input) {
+      autoResizeInput();
       updateSendButtonState();
 
       input.addEventListener('input', function () {

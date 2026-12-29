@@ -7,7 +7,7 @@
             : "https://portfolio-tongan.vercel.app/api/chat"
     );
 
-    const WELCOME_MESSAGE = "Hey! I'm an **AI version of Tongan**. Feel free to ask me anything about my projects or background. What would you like to know?";
+    const WELCOME_MESSAGE = "Hey! I'm an **AI version of Tongan**. Feel free to ask me anything about my projects or background. What would you like to know? :D";
 
     const SUGGESTED_QUESTIONS = [
         "What projects have you built?",
@@ -17,7 +17,7 @@
 
     const MAX_INPUT_LENGTH = 600;
     const STORAGE_KEY = "tongan_chat_history";
-    const FALLBACK_EMPTY_REPLY = "I am not sure how to respond to that, but feel free to reach out to me directly on Telegram [@tonganwashere](https://t.me/tonganwashere)!";
+    const FALLBACK_EMPTY_REPLY = "I am not sure how to respond to that :( Feel free to reach out to me directly on Telegram [@tonganwashere](https://t.me/tonganwashere).";
 
     function loadHistory() {
         try {
@@ -362,15 +362,15 @@
 
     function formatError(err) {
         if (!navigator.onLine || (err && err.code === "OFFLINE")) {
-            return "It looks like you're offline. Please check your internet connection and try again!";
+            return "It looks like you're offline. Please check your internet connection and try again :(";
         }
         if (err && err.code === "TIMEOUT") {
-            return "The request timed out. Please try sending your message again in a moment!";
+            return "The request timed out. Please try sending your message again in a moment :(";
         }
         if (err && err.userMessage) {
             return err.userMessage;
         }
-        return "I couldn't reach the AI service right now. Please try again in a moment, or reach out to me directly on Telegram [@tonganwashere](https://t.me/tonganwashere)!";
+        return "I couldn't reach the AI service right now :( Please try again in a moment, or reach out to me directly on Telegram [@tonganwashere](https://t.me/tonganwashere).";
     }
 
     window.TonganChat = {
