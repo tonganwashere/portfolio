@@ -91,9 +91,10 @@
         </div>
 
         <!-- Project Header -->
-        <section class="pt-14 pb-10">
+        <section class="pt-12 pb-10">
             <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between mb-6">
                 <div>
+                    <p class="font-mono text-xs tabular-nums text-muted mb-3">Oct 2026 · Web · Solo developer</p>
                     <h1 class="text-4xl font-medium mb-4">Genera</h1>
                     <p class="text-lg text-sub leading-relaxed max-w-xl">
                         A flashcard web app with ~4,500 trivia questions, 5-box Leitner spaced repetition, local IndexedDB storage, and cross-device sync with conflict resolution.
@@ -110,10 +111,20 @@
                 <span class="tech-tag">IndexedDB</span>
                 <span class="tech-tag">Service Worker</span>
             </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a href="https://genera-bvzb.onrender.com/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center min-h-[44px] sm:min-h-[40px] px-4 py-2 text-sm font-medium rounded-md bg-primary text-canvas border border-primary hover:opacity-90 transition-opacity duration-150">
+                    Live demo
+                </a>
+                <a href="https://github.com/tonganwashere/genera" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center min-h-[44px] sm:min-h-[40px] px-4 py-2 text-sm font-medium rounded-md bg-surface text-primary border border-line hover:border-muted transition-colors duration-150">
+                    GitHub
+                </a>
+            </div>
         </section>
 
         <!-- About + Details -->
-        <section class="py-10 grid grid-cols-1 sm:grid-cols-3 gap-10 reveal">
+        <section class="py-10 border-t border-line/70 grid grid-cols-1 sm:grid-cols-3 gap-10 reveal">
             <div class="sm:col-span-2">
                 <h2 class="text-xl font-medium text-primary mb-6">About</h2>
                 <div class="text-base text-sub leading-loose space-y-4">
@@ -124,45 +135,57 @@
                 </div>
             </div>
 
-            <div>
-                <h2 class="text-xl font-medium text-primary mb-6">Details</h2>
-                <dl class="divide-y divide-line border-y border-line">
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Date</dt>
-                        <dd class="font-mono text-xs tabular-nums text-sub text-right">Oct 2026</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Platform</dt>
-                        <dd class="text-sm text-sub text-right">Web</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Role</dt>
-                        <dd class="text-sm text-sub text-right">Solo developer</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Duration</dt>
-                        <dd class="font-mono text-xs tabular-nums text-sub text-right">~1 month</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Status</dt>
-                        <dd class="text-sm text-sub text-right">Finished</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">GitHub</dt>
-                        <dd class="text-right"><a href="https://github.com/tonganwashere/genera" target="_blank" rel="noopener noreferrer"
-                            class="text-sm text-sub underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">repo</a></dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Live Demo</dt>
-                        <dd class="text-right"><a href="https://genera-bvzb.onrender.com/" target="_blank" rel="noopener noreferrer"
-                            class="text-sm text-sub underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">demo</a></dd>
-                    </div>
-                </dl>
-            </div>
+            <aside class="space-y-8 sm:border-l sm:border-line sm:pl-8">
+                <div>
+                    <h2 class="text-xl font-medium text-primary mb-6">Details</h2>
+                    <dl class="divide-y divide-line border-y border-line">
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Date</dt>
+                            <dd class="font-mono text-xs tabular-nums text-sub text-right">Oct 2026</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Platform</dt>
+                            <dd class="text-sm text-sub text-right">Web</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Role</dt>
+                            <dd class="text-sm text-sub text-right">Solo developer</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Duration</dt>
+                            <dd class="font-mono text-xs tabular-nums text-sub text-right">~1 month</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Status</dt>
+                            <dd class="text-sm text-sub text-right">Finished</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">GitHub</dt>
+                            <dd class="text-right"><a href="https://github.com/tonganwashere/genera" target="_blank" rel="noopener noreferrer"
+                                class="text-sm text-sub underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">repo</a></dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Live Demo</dt>
+                            <dd class="text-right"><a href="https://genera-bvzb.onrender.com/" target="_blank" rel="noopener noreferrer"
+                                class="text-sm text-sub underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">demo</a></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-medium text-primary mb-4">Key details</h2>
+                    <ul class="space-y-2.5 text-sm text-sub leading-relaxed">
+                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>~4,500 trivia questions across 24 categories from Open Trivia DB, plus CSV/JSON import</span></li>
+                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>5-box Leitner spaced repetition (1, 2, 4, 8, and 16-day intervals) scheduled in UTC</span></li>
+                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>Local-first IndexedDB storage (5 object stores) and service worker app-shell caching</span></li>
+                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>Batch offline sync to Flask/SQLite with Last-Write-Wins conflict resolution and account merging</span></li>
+                    </ul>
+                </div>
+            </aside>
         </section>
 
         <!-- Screenshots -->
-        <section class="py-10 reveal">
+        <section class="py-10 border-t border-line/70 reveal">
             <h2 class="text-xl font-medium text-primary mb-6">Screenshots</h2>
             <div id="media-gallery" class="space-y-6">
 
@@ -239,10 +262,16 @@
         </section>
 
         <!-- Bottom Prev/Next -->
-        <div class="flex flex-wrap items-center justify-between py-8 gap-3">
-            <span class="text-base text-sub opacity-30 cursor-not-allowed">← Prev</span>
-            <a href="/projects/proctor/" class="text-base text-sub hover:text-primary transition-colors duration-150">Proctor →</a>
-        </div>
+        <nav aria-label="Project navigation" class="flex flex-wrap items-center justify-between border-t border-line pt-8 pb-12 gap-4">
+            <div class="opacity-30 cursor-not-allowed">
+                <span class="block font-mono text-xs text-muted mb-1">Previous project</span>
+                <span class="text-base text-sub">← Prev</span>
+            </div>
+            <a href="/projects/proctor/" class="group text-right">
+                <span class="block font-mono text-xs text-muted mb-1">Next project</span>
+                <span class="text-base text-sub group-hover:text-primary transition-colors duration-150">Proctor →</span>
+            </a>
+        </nav>
 
     </main>
 

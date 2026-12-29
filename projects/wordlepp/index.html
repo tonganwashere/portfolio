@@ -91,9 +91,10 @@
         </div>
 
         <!-- Project Header -->
-        <section class="pt-14 pb-10">
+        <section class="pt-12 pb-10">
             <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between mb-6">
                 <div>
+                    <p class="font-mono text-xs tabular-nums text-muted mb-3">Mar - Apr 2026 · Terminal · Solo developer</p>
                     <h1 class="text-4xl font-medium mb-4">Wordle++</h1>
                     <p class="text-lg text-sub leading-relaxed max-w-xl">
                         Terminal-based word guessing game written in C++. 4 game modes, player accounts, a leaderboard, and a built-in admin panel, all running in the command line.
@@ -108,10 +109,16 @@
                 <span class="tech-tag">nlohmann/json</span>
                 <span class="tech-tag">CMake</span>
             </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a href="https://github.com/tonganwashere/wordle_plus_plus" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center min-h-[44px] sm:min-h-[40px] px-4 py-2 text-sm font-medium rounded-md bg-primary text-canvas border border-primary hover:opacity-90 transition-opacity duration-150">
+                    GitHub
+                </a>
+            </div>
         </section>
 
         <!-- About + Details -->
-        <section class="py-10 grid grid-cols-1 sm:grid-cols-3 gap-10 reveal">
+        <section class="py-10 border-t border-line/70 grid grid-cols-1 sm:grid-cols-3 gap-10 reveal">
             <div class="sm:col-span-2">
                 <h2 class="text-xl font-medium text-primary mb-6">About</h2>
                 <div class="text-base text-sub leading-loose space-y-4">
@@ -121,40 +128,52 @@
                 </div>
             </div>
 
-            <div>
-                <h2 class="text-xl font-medium text-primary mb-6">Details</h2>
-                <dl class="divide-y divide-line border-y border-line">
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Date</dt>
-                        <dd class="font-mono text-xs tabular-nums text-sub text-right">Mar - Apr 2026</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Platform</dt>
-                        <dd class="text-sm text-sub text-right">Terminal</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Role</dt>
-                        <dd class="text-sm text-sub text-right">Solo developer</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Duration</dt>
-                        <dd class="font-mono text-xs tabular-nums text-sub text-right">~2 months</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">Status</dt>
-                        <dd class="text-sm text-sub text-right">Finished</dd>
-                    </div>
-                    <div class="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt class="font-mono text-xs text-muted shrink-0">GitHub</dt>
-                        <dd class="text-right"><a href="https://github.com/tonganwashere/wordle_plus_plus" target="_blank" rel="noopener noreferrer"
-                            class="text-sm text-sub underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">repo</a></dd>
-                    </div>
-                </dl>
-            </div>
+            <aside class="space-y-8 sm:border-l sm:border-line sm:pl-8">
+                <div>
+                    <h2 class="text-xl font-medium text-primary mb-6">Details</h2>
+                    <dl class="divide-y divide-line border-y border-line">
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Date</dt>
+                            <dd class="font-mono text-xs tabular-nums text-sub text-right">Mar - Apr 2026</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Platform</dt>
+                            <dd class="text-sm text-sub text-right">Terminal</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Role</dt>
+                            <dd class="text-sm text-sub text-right">Solo developer</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Duration</dt>
+                            <dd class="font-mono text-xs tabular-nums text-sub text-right">~2 months</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">Status</dt>
+                            <dd class="text-sm text-sub text-right">Finished</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4 py-2.5">
+                            <dt class="font-mono text-xs text-muted shrink-0">GitHub</dt>
+                            <dd class="text-right"><a href="https://github.com/tonganwashere/wordle_plus_plus" target="_blank" rel="noopener noreferrer"
+                                class="text-sm text-sub underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">repo</a></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-medium text-primary mb-4">Key details</h2>
+                    <ul class="space-y-2.5 text-sm text-sub leading-relaxed">
+                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>4 command-line game modes: 3-letter, 5-letter, 6-letter, and daily challenge</span></li>
+                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>FTXUI terminal interface with color-coded tile states and real-time keyboard input</span></li>
+                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>Player accounts, win/streak leaderboards, and JSON word banks via nlohmann/json</span></li>
+                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>Built-in Admin Mode to edit word banks and manage player records at runtime</span></li>
+                    </ul>
+                </div>
+            </aside>
         </section>
 
         <!-- Screenshots -->
-        <section class="py-10 reveal">
+        <section class="py-10 border-t border-line/70 reveal">
             <h2 class="text-xl font-medium text-primary mb-6">Screenshots</h2>
             <div id="media-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
@@ -228,10 +247,16 @@
         </section>
 
         <!-- Bottom Prev/Next -->
-        <div class="flex flex-wrap items-center justify-between py-8 gap-3">
-            <a href="/projects/pitch_flip/" class="text-base text-sub hover:text-primary transition-colors duration-150">← Pitch Flip</a>
-            <span class="text-base text-sub opacity-30 cursor-not-allowed">Next →</span>
-        </div>
+        <nav aria-label="Project navigation" class="flex flex-wrap items-center justify-between border-t border-line pt-8 pb-12 gap-4">
+            <a href="/projects/pitch_flip/" class="group">
+                <span class="block font-mono text-xs text-muted mb-1">Previous project</span>
+                <span class="text-base text-sub group-hover:text-primary transition-colors duration-150">← Pitch Flip</span>
+            </a>
+            <div class="text-right opacity-30 cursor-not-allowed">
+                <span class="block font-mono text-xs text-muted mb-1">Next project</span>
+                <span class="text-base text-sub">Next →</span>
+            </div>
+        </nav>
 
     </main>
 
