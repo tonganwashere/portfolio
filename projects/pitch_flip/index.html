@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141414" />
     <title>Pitch Flip - Hor Tongan</title>
     <meta name="description" content="Pitch Flip, an Android coin-flip app with 3D OpenGL ES rendering and a hidden volume-based rigging mechanic." />
     <link rel="canonical" href="https://tongan.dev/projects/pitch_flip/" />
@@ -58,7 +59,7 @@
             "name": "Hor Tongan",
             "url": "https://tongan.dev/"
         },
-        "dateCreated": "2026-06",
+        "dateCreated": "2026-05",
         "codeRepository": "https://github.com/tonganwashere/pitch_flip",
         "programmingLanguage": ["Kotlin"],
         "image": "https://tongan.dev/projects/pitch_flip/media/starter_screen.webp"
@@ -78,11 +79,11 @@
 
         <!-- Breadcrumb + Prev/Next -->
         <div class="flex flex-wrap items-center justify-between py-8 gap-3 border-b border-line">
-            <div class="flex items-center gap-2 text-base text-sub">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-base text-sub">
                 <a href="/projects/" class="hover:text-primary transition-colors duration-150">Projects</a>
-                <span class="text-muted">/</span>
-                <span class="text-primary">Pitch Flip</span>
-            </div>
+                <span aria-hidden="true" class="text-muted">/</span>
+                <span aria-current="page" class="text-primary">Pitch Flip</span>
+            </nav>
             <div class="flex gap-4 text-base text-sub">
                 <a href="/projects/pydfile/" class="hover:text-primary transition-colors duration-150">← PyDFile</a>
                 <a href="/projects/wordlepp/" class="hover:text-primary transition-colors duration-150">Wordle++ →</a>
@@ -114,7 +115,7 @@
                 <h2 class="text-xl font-medium text-primary mb-6">About</h2>
                 <div class="text-base text-sub leading-loose space-y-4">
                     <p>Pitch Flip is a coin-flip app for Android. The coin is rendered in 3D using OpenGL ES 2.0 with a smooth flip animation, and you can adjust the animation speed with a slider in settings. On the surface it's a simple coin flipper but it's actually a pranking tool.</p>
-                    <p>The app has a hidden Rig Mode that when enabled, the coin result is quietly tied to the phone's volume level: anything above 50% volume lands heads, anything below lands tails. The person being pranked sees a normal coin flip with no indication that anything is rigged. You control the outcome by adjusting your volume before each flip.</p>
+                    <p>The app has a hidden Rig Mode that quietly ties the coin result to the phone's volume level when enabled: anything above 50% volume lands heads, anything below lands tails. The person being pranked sees a normal coin flip with no indication that anything is rigged. You control the outcome by adjusting your volume before each flip.</p>
                     <p>Each side of the coin can be customized independently through a skin system. Options include custom text labels, uploaded images, and a set of animal skins: dog, cat, monkey, bear, duck, and chicken, with more planned. All settings and skin choices are stored locally using SharedPreferences so they persist between sessions.</p>
                 </div>
             </div>
@@ -160,43 +161,43 @@
             <h2 class="text-xl font-medium text-primary mb-6">Screenshots</h2>
             <div id="media-gallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
 
-                <button type="button"
+                <button type="button" aria-label="View Starter screen"
                     class="aspect-[9/16] rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pitch_flip/media/starter_screen.webp"
                         alt="Starter screen" width="629" height="1280" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Coin result: heads"
                     class="aspect-[9/16] rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pitch_flip/media/coin_heads.webp"
                         alt="Coin result: heads" width="629" height="1280" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Settings panel"
                     class="aspect-[9/16] rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pitch_flip/media/settings.webp"
                         alt="Settings panel" width="629" height="1280" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Settings panel 2"
                     class="aspect-[9/16] rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pitch_flip/media/settings_volume.webp"
                         alt="Settings panel 2" width="629" height="1280" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Dog skin"
                     class="aspect-[9/16] rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pitch_flip/media/dog_skin.webp"
                         alt="Dog skin" width="629" height="1280" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Cat skin"
                     class="aspect-[9/16] rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pitch_flip/media/cat_skin.webp"
                         alt="Cat skin" width="629" height="1280" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Custom text labels"
                     class="aspect-[9/16] rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pitch_flip/media/altered_text.webp"
                         alt="Custom text labels" width="629" height="1280" loading="lazy" decoding="async" class="h-full w-full object-cover" />

@@ -18,10 +18,11 @@ Hor Tongan builds software across Python, Java, Kotlin, C++, JavaScript, and SQL
 - [Projects](https://tongan.dev/projects/): Complete directory of software projects.
 - [About](https://tongan.dev/about/): Background, education, technical achievements, and skills.
 - [CV](https://tongan.dev/cv/): Curriculum Vitae with PDF download.
+- [Ask AI](https://tongan.dev/chat/): Interactive first-person AI assistant for questions about projects, background, and skills.
 
 ## Featured Projects
 
-- [Genera](https://tongan.dev/projects/genera/): flashcard web app built with vanilla JavaScript, Flask, and SQLite. Works offline and features ~4,500 trivia questions, 5-box Leitner spaced repetition, local IndexedDB storage, service worker caching, and multi-device sync with conflict resolution.
+- [Genera](https://tongan.dev/projects/genera/): Flashcard web app built with vanilla JavaScript, Flask, and SQLite. Works offline and features ~4,500 trivia questions, 5-box Leitner spaced repetition, local IndexedDB storage, service worker caching, and multi-device sync with conflict resolution.
   - GitHub: https://github.com/tonganwashere/genera
   - Live Demo: https://genera-bvzb.onrender.com/
 - [Proctor](https://tongan.dev/projects/proctor/): Terminal-based examination, quiz, and question bank management platform built in Java with MVC architecture, PostgreSQL, and local AI (Ollama) integration.

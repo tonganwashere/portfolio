@@ -49,12 +49,13 @@
 - Tech Stack: C++, FTXUI, nlohmann/json, CMake
 - Features: Rich terminal UI with color-coded hints, 4 game modes (3-letter, 5-letter, 6-letter, Daily Challenge), player streaks, and admin dashboard (admin/admin123) for managing word banks.
 
-## 6. Bread and Blades: Pixel Duel RPG (In Development)
-- Type: 2D pixel-art 1v1 melee fighting RPG for Android and PC
-- Tech Stack: Godot 4.7, GDScript, custom Q8 fixed-point integer AABB physics
-- Highlights: Tournament story mode where no characters die on screen (kneel rule). Deterministic integer math from day one for cross-platform physics parity. 7 melee weapons, no pay-to-win.
+## 6. Cellblock Zero (In Development)
+- Type: 2D noir pixel-art action-platformer and bounty-hunting game for PC and mobile
+- Status: In Development (current project)
+- Tech Stack: Godot 4.8 (GL Compatibility), GDScript, custom noir pixel UI theme, atomic local JSON save system with .bak backup recovery
+- Highlights: 5 districts and 60 stages total (6 street stages across sweep, lockdown, and breach modes, 4 powered boss bounties, an endless survival arena, and a mutator challenge trial per district; 20 powered boss bounties in total). Features power-copying progression with 4 power ranks and mastery tiers, 6 upgradeable melee weapons (Lv 1-5), hitstop/slow-mo/impact-frame combat feel, controller button remapping, and a customizable mobile touch layout.
 
 ## 7. Other Projects
 - PixelArt BLE Canvas: Interactive 16x16 RGB LED matrix canvas controlled over Bluetooth Low Energy (ESP32, Web Bluetooth).
 - NEXA: Community forum website similar to Stack Overflow with a built-in lost-and-found section (ISTAD Foundation group capstone, Top 1 team out of 24 students).
-- tongan.dev & Tongan AI: Semantic personal portfolio built with vanilla HTML, Tailwind CSS v4, and vanilla JS on GitHub Pages, featuring a Monocraft pixel-font toggle (pixel pickaxe in the nav) and light/dark themes. Includes both a floating Ask AI widget and a dedicated /chat/ page powered by a Vercel serverless Node.js proxy (api/chat.js, iad1) streaming Gemini 3.5 Flash Lite (with automatic fallbacks) over SSE, fed by an automated Markdown-to-JSON compiler (scripts/build-knowledge.js) with sessionStorage-only chat history and zero tracking.
+- tongan.dev & Tongan AI: Semantic personal portfolio built with vanilla HTML, Tailwind CSS v4, and vanilla JS on GitHub Pages, featuring a Monocraft pixel-font toggle (pixel pickaxe in the nav), light/dark themes, and a Ctrl+K or / search command palette. Includes both a floating Ask AI widget and a dedicated /chat/ page powered by a Vercel serverless Node.js proxy (api/chat.js, iad1) streaming Gemini 3.5 Flash Lite (with automatic fallbacks) over SSE, fed by an automated Markdown-to-JSON compiler (scripts/build-knowledge.js) with sessionStorage-only chat history and zero tracking.

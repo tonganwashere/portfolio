@@ -1,6 +1,6 @@
 # Portfolio
 
-My personal portfolio website, designed and built from scratch with semantic HTML, Tailwind CSS, and vanilla JavaScript. 
+My personal portfolio website, designed and built from scratch with semantic HTML, Tailwind CSS v4, and vanilla JavaScript.
 
 Live at [tongan.dev](https://tongan.dev)
 
@@ -11,25 +11,41 @@ Live at [tongan.dev](https://tongan.dev)
 - **[PyDFile](https://tongan.dev/projects/pydfile/):** Offline, local-first desktop PDF utility built in Python and packaged with PyInstaller for Windows.
 - **[Pitch Flip](https://tongan.dev/projects/pitch_flip/):** Android coin-flip app built with Kotlin, rendered in 3D using OpenGL ES 2.0 with custom skins and a hidden volume-rigged mode.
 - **[Wordle++](https://tongan.dev/projects/wordlepp/):** Terminal-based Wordle clone built in C++ with FTXUI, accounts, leaderboards, and an admin panel.
-- **Tongan AI:** First-person interactive portfolio assistant powered by Google Gemini 3.5 Flash, real-time SSE streaming, and a zero-dependency vanilla JS widget.
+- **Tongan AI:** First-person interactive portfolio assistant on `/chat/` and as a floating widget, powered by Google Gemini (`gemini-3.5-flash-lite` primary with automatic fallback to `gemini-3.1-flash-lite` and `gemini-3.5-flash`), real-time SSE streaming, and a zero-dependency vanilla JS core.
 
 ## Built With
 
-- **Markup & Styling:** Semantic HTML5, Tailwind CSS, Inter font
-- **Interactivity:** Vanilla JavaScript (light/dark mode toggle, fullscreen media viewer, Tongan AI assistant widget)
-- **AI Backend:** Google Gemini 3.5 Flash, Vercel Serverless Functions (`iad1` region), Server-Sent Events (SSE)
-- **Assets & Icons:** Lucide SVG icons, custom Open Graph social preview cards
+- **Markup & Styling:** Semantic HTML5, Tailwind CSS v4, Inter font, and optional Monocraft pixel font (`WOFF2`)
+- **Interactivity:** Vanilla JavaScript (light/dark theme toggle, pixel font toggle, `Ctrl+K` or `/` search command palette, fullscreen media viewer, Tongan AI assistant)
+- **AI Backend:** Google Gemini (`gemini-3.5-flash-lite` -> `gemini-3.1-flash-lite` -> `gemini-3.5-flash`), Vercel Serverless Functions (`iad1` region), Server-Sent Events (SSE)
+- **Assets & Icons:** Lucide SVG icons, WebP screenshots, custom Open Graph social preview cards
 - **Deployment:** GitHub Pages with custom domain (`tongan.dev`)
 
 ## Pages
 
 - `index.html` - Home overview with bio, featured projects, and skills
 - `projects/` - Full project archive and individual project detail pages
-- `about/` - Background, education, and photo highlights
+- `about/` - Background, education, experience, and photo highlights
 - `cv/` - Curriculum vitae view and downloadable PDF
+- `chat/` - Dedicated full-page Tongan AI assistant
+- `404.html` - Custom not-found page
+
+## Development
+
+```bash
+# Rebuild minified Tailwind CSS
+./tailwindcss -i assets/css/style.css -o assets/css/output.css --minify
+
+# Rebuild compiled AI knowledge JSON from knowledge/*.md
+node scripts/build-knowledge.js
+
+# Run local preview server (http://127.0.0.1:8000)
+node scripts/dev-server.js
+```
 
 ## Contact
 
+- **Email:** [tonganwashere@gmail.com](mailto:tonganwashere@gmail.com)
 - **Telegram:** [@tonganwashere](https://t.me/tonganwashere)
 - **Facebook:** [TongAn](https://facebook.com/TongAnWasHere)
 - **GitHub:** [tonganwashere](https://github.com/tonganwashere)

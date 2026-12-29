@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141414" />
     <title>Wordle++ - Hor Tongan</title>
     <meta name="description" content="Wordle++, a terminal-based C++ word game with accounts, leaderboards, and an admin mode." />
     <link rel="canonical" href="https://tongan.dev/projects/wordlepp/" />
@@ -58,7 +59,7 @@
             "name": "Hor Tongan",
             "url": "https://tongan.dev/"
         },
-        "dateCreated": "2026-04",
+        "dateCreated": "2026-03",
         "codeRepository": "https://github.com/tonganwashere/wordle_plus_plus",
         "programmingLanguage": ["C++"],
         "image": "https://tongan.dev/projects/wordlepp/media/guest_menu.webp"
@@ -78,11 +79,11 @@
 
         <!-- Breadcrumb + Prev/Next -->
         <div class="flex flex-wrap items-center justify-between py-8 gap-3 border-b border-line">
-            <div class="flex items-center gap-2 text-base text-sub">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-base text-sub">
                 <a href="/projects/" class="hover:text-primary transition-colors duration-150">Projects</a>
-                <span class="text-muted">/</span>
-                <span class="text-primary">Wordle++</span>
-            </div>
+                <span aria-hidden="true" class="text-muted">/</span>
+                <span aria-current="page" class="text-primary">Wordle++</span>
+            </nav>
             <div class="flex gap-4 text-base text-sub">
                 <a href="/projects/pitch_flip/" class="hover:text-primary transition-colors duration-150">← Pitch Flip</a>
                 <span class="text-base text-sub opacity-30 cursor-not-allowed">Next →</span>
@@ -114,7 +115,7 @@
             <div class="sm:col-span-2">
                 <h2 class="text-xl font-medium text-primary mb-6">About</h2>
                 <div class="text-base text-sub leading-loose space-y-4">
-                    <p>Wordle++ is a terminal based word guessing game written in C++, based on the original Wordle by the New York Times. It runs entirely in the command line via a CMake build with no GUI, no browser, and no external setup beyond building the project. The interface is handled by FTXUI, which gives the game a proper terminal UI with color-coded tile states, real-time keyboard input, and navigable menus.</p>
+                    <p>Wordle++ is a terminal-based word guessing game written in C++, based on the original Wordle by the New York Times. It runs entirely in the command line via a CMake build with no GUI, no browser, and no external setup beyond building the project. The interface is handled by FTXUI, which gives the game a proper terminal UI with color-coded tile states, real-time keyboard input, and navigable menus.</p>
                     <p>The game has 4 modes: 3-letter, 5-letter, 6-letter, and a daily challenge. Players can sign up for an account and their stats (wins and current streak) are tracked on a persistent leaderboard. Word banks are stored as separate JSON files per mode using nlohmann/json, and can be edited directly in the files or managed through the game itself.</p>
                     <p>The built-in Admin Mode is accessible by logging in with username "admin" and password "admin123". From there you get 2 panels: one for adding or removing words from any word bank, and one for deleting player accounts. It was designed so the game could be managed at runtime without anyone needing to open a file manually.</p>
                 </div>
@@ -157,67 +158,67 @@
             <h2 class="text-xl font-medium text-primary mb-6">Screenshots</h2>
             <div id="media-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
-                <button type="button"
+                <button type="button" aria-label="View Guest menu"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150 sm:col-span-2">
                     <img src="/projects/wordlepp/media/guest_menu.webp" alt="Guest menu"
                         width="1322" height="743" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Game mode selection"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/game_modes.webp" alt="Game mode selection"
                         width="919" height="516" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View 3-letter mode"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/3_letters_mode.webp" alt="3-letter mode"
                         width="1460" height="821" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View 5-letter mode"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/5_letters_mode.webp" alt="5-letter mode"
                         width="1460" height="821" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View 6-letter mode"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/6_letters_mode.webp" alt="6-letter mode"
                         width="1460" height="821" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Leaderboard"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/leaderboard.webp" alt="Leaderboard"
                         width="919" height="516" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Admin menu"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/admin_menu.webp" alt="Admin menu"
                         width="1460" height="821" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Admin game panel"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/admin_game.webp" alt="Admin game panel"
                         width="1460" height="821" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Word bank editor"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/wordbank.webp" alt="Word bank editor"
                         width="919" height="516" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Pause screen"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/pause_screen.webp" alt="Pause screen"
                         width="919" height="516" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Delete player panel"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/wordlepp/media/delete_player.webp" alt="Delete player panel"
                         width="919" height="516" loading="lazy" decoding="async" class="h-full w-full object-cover" />

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141414" />
     <title>Proctor - Hor Tongan</title>
     <meta name="description" content="Proctor, a terminal-based Java examination and quiz platform with question bank management, PostgreSQL, and AI grading." />
     <link rel="canonical" href="https://tongan.dev/projects/proctor/" />
@@ -18,7 +19,7 @@
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:url" content="https://tongan.dev/projects/proctor/" />
+    <meta name="twitter:url" content="https://tongan.dev/projects/proctor/" />
     <meta name="twitter:title" content="Proctor - Hor Tongan" />
     <meta name="twitter:description" content="Proctor, a terminal-based Java examination and quiz platform with question bank management, PostgreSQL, and AI grading." />
     <meta name="twitter:image" content="https://tongan.dev/projects/proctor/media/startup.webp" />
@@ -78,11 +79,11 @@
 
         <!-- Breadcrumb + Prev/Next -->
         <div class="flex flex-wrap items-center justify-between py-8 gap-3 border-b border-line">
-            <div class="flex items-center gap-2 text-base text-sub">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-base text-sub">
                 <a href="/projects/" class="hover:text-primary transition-colors duration-150">Projects</a>
-                <span class="text-muted">/</span>
-                <span class="text-primary">Proctor</span>
-            </div>
+                <span aria-hidden="true" class="text-muted">/</span>
+                <span aria-current="page" class="text-primary">Proctor</span>
+            </nav>
             <div class="flex gap-4 text-base text-sub">
                 <a href="/projects/genera/" class="hover:text-primary transition-colors duration-150">← Genera</a>
                 <a href="/projects/pydfile/" class="hover:text-primary transition-colors duration-150">PyDFile →</a>
@@ -106,7 +107,6 @@
                 <span class="tech-tag">Terminal UI</span>
                 <span class="tech-tag">PostgreSQL</span>
                 <span class="tech-tag">Ollama</span>
-                <span class="tech-tag">MVC</span>
             </div>
         </section>
 

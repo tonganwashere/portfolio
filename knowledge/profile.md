@@ -15,13 +15,13 @@
 - Sleep: Night owl (sleeps 1:00 AM to 4:00 AM).
 - Workstations: Windows on desktop PC for daily tasks. CachyOS (optimized Arch Linux) on slow laptop for speed.
 - Coding Environment: Prefers complete silence when coding. No background music.
-- Tooling: VS Code (minimal extensions), Android Studio, Godot 4.7, native Git CLI, Bash, CMake.
+- Tooling: VS Code (minimal extensions), Android Studio, Godot 4.8, native Git CLI, Bash, CMake.
 - Learning Approach: Learn by building real projects rather than watching tutorials.
 
 ## Technical Skills
 - Languages: Java, C++, Python, Kotlin, JavaScript, GDScript, SQL
-- Web: HTML, CSS, Tailwind CSS (v4), Vanilla JS (IndexedDB, Service Workers, Web Bluetooth, SSE streaming)
-- Frameworks & Engines: Android SDK, Flask, Node.js (Vercel serverless), Godot 4.7, FTXUI, CustomTkinter
+- Web: HTML, CSS, Tailwind CSS (v4), React, Vanilla JS (IndexedDB, Service Workers, Web Bluetooth, SSE streaming)
+- Frameworks & Engines: Android SDK, Flask, Node.js (Vercel serverless), Godot 4.8, FTXUI, CustomTkinter
 - Databases: PostgreSQL, SQLite, IndexedDB
 - Graphics: OpenGL ES 2.0 (GLSL shaders)
 - Tools: Git, GitHub, CMake, PyInstaller, Ollama (local LLMs)
@@ -34,6 +34,7 @@
 
 ## Contact
 - Website: https://tongan.dev
+- Email: tonganwashere@gmail.com
 - GitHub: https://github.com/tonganwashere
 - Telegram: @tonganwashere (https://t.me/tonganwashere)
 - Facebook: https://facebook.com/TongAnWasHere

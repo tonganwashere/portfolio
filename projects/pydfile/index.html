@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141414" />
     <title>PyDFile - Hor Tongan</title>
     <meta name="description" content="PyDFile, a local-first desktop PDF utility built in Python. Merge, split, compress, protect, convert, and more, all offline." />
     <link rel="canonical" href="https://tongan.dev/projects/pydfile/" />
@@ -78,11 +79,11 @@
 
         <!-- Breadcrumb + Prev/Next -->
         <div class="flex flex-wrap items-center justify-between py-8 gap-3 border-b border-line">
-            <div class="flex items-center gap-2 text-base text-sub">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-base text-sub">
                 <a href="/projects/" class="hover:text-primary transition-colors duration-150">Projects</a>
-                <span class="text-muted">/</span>
-                <span class="text-primary">PyDFile</span>
-            </div>
+                <span aria-hidden="true" class="text-muted">/</span>
+                <span aria-current="page" class="text-primary">PyDFile</span>
+            </nav>
             <div class="flex gap-4 text-base text-sub">
                 <a href="/projects/proctor/" class="hover:text-primary transition-colors duration-150">← Proctor</a>
                 <a href="/projects/pitch_flip/" class="hover:text-primary transition-colors duration-150">Pitch Flip →</a>
@@ -95,7 +96,7 @@
                 <div>
                     <h1 class="text-4xl font-medium mb-4">PyDFile</h1>
                     <p class="text-lg text-sub leading-relaxed max-w-xl">
-                        Local desktop PDF tool built in Python. With merging, splitting, compressing, watermarking, protecting, converting, extracting, all offline, packaged as a standalone Windows executable.
+                        A local desktop PDF tool built in Python for merging, splitting, compressing, watermarking, protecting, converting, and extracting text, all offline in a standalone Windows executable.
                     </p>
                 </div>
                 <img src="/projects/pydfile/media/logo.svg" alt="PyDFile logo"
@@ -164,37 +165,37 @@
             <h2 class="text-xl font-medium text-primary mb-6">Screenshots</h2>
             <div id="media-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
-                <button type="button"
+                <button type="button" aria-label="View Dashboard, dark mode"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150 sm:col-span-2">
                     <img src="/projects/pydfile/media/dark_theme.webp" alt="Dashboard, dark mode" width="1102" height="749"
                         loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Merge PDFs"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pydfile/media/merge_pages.webp" alt="Merge PDFs" width="1101" height="750"
                         loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Page numbering"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pydfile/media/page_numbering.webp" alt="Page numbering" width="1101" height="752"
                         loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Image conversion"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pydfile/media/convert_image.webp" alt="Image conversion" width="1100" height="751"
                         loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Text extraction"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pydfile/media/extract_text.webp" alt="Text extraction" width="1100" height="749"
                         loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 </button>
 
-                <button type="button"
+                <button type="button" aria-label="View Unlock PDF"
                     class="aspect-video rounded-lg overflow-hidden bg-surface border border-line cursor-pointer hover:opacity-90 transition-opacity duration-150">
                     <img src="/projects/pydfile/media/unlock_pdf.webp" alt="Unlock PDF" width="1102" height="750"
                         loading="lazy" decoding="async" class="h-full w-full object-cover" />
