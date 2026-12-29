@@ -167,6 +167,7 @@ input:disabled {
 
 html.pixel {
     --font-sans: "Monocraft", monospace;
+    --font-mono: "Monocraft", monospace;
 }
 
 @media (max-width: 639px) {
