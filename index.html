@@ -59,7 +59,8 @@
                 "sameAs": [
                     "https://github.com/tonganwashere",
                     "https://t.me/tonganwashere",
-                    "https://facebook.com/TongAnWasHere"
+                    "https://facebook.com/tonganwashere",
+                    "https://www.tiktok.com/@tonganwashere"
                 ]
             },
             {
@@ -93,7 +94,7 @@
                         Hor Tongan
                     </h1>
                     <p class="text-lg text-sub leading-relaxed max-w-2xl">
-                        IT student at The University of Cambodia building offline-first web apps, terminal tools, desktop utilities, and Android apps.
+                        IT student at The University of Cambodia building web apps, desktop and terminal tools, Android apps, and games :D
                     </p>
                     <div class="mt-6 flex flex-wrap items-center gap-3">
                         <a href="/projects/"
@@ -107,11 +108,14 @@
                     </div>
                 </div>
 
-                <div class="shrink-0 self-start sm:self-auto">
-                    <div class="rounded-lg border border-line bg-surface p-1 aspect-square w-28 h-28 sm:mt-[15px] sm:w-[158px] sm:h-[158px] flex items-center justify-center">
-                        <img src="/assets/icons/tongan-pixelart.png" alt="Hor Tongan pixel art avatar"
+                <div class="relative shrink-0 self-start sm:self-auto">
+                    <button type="button" id="hero-avatar-btn" aria-label="Hor Tongan pixel art avatar"
+                        class="rounded-lg border border-line bg-surface p-1 aspect-square w-28 h-28 sm:mt-[15px] sm:w-[158px] sm:h-[158px] flex items-center justify-center active:scale-95 motion-reduce:active:scale-100 transition-transform duration-100">
+                        <img src="/assets/icons/tongan-pixelart.png" alt=""
                             width="158" height="158" class="w-full h-full object-contain block [image-rendering:pixelated]" />
-                    </div>
+                    </button>
+                    <span id="hero-avatar-msg" role="status" aria-live="polite"
+                        class="absolute left-0 sm:left-1/2 sm:-translate-x-1/2 top-full mt-2 whitespace-nowrap font-mono text-xs text-muted select-none pointer-events-none"></span>
                 </div>
             </div>
         </section>
@@ -174,7 +178,7 @@
                                 <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-1.5">
                                     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                                         <h3 class="text-lg font-medium text-primary">Genera</h3>
-                                        <span class="font-mono text-xs text-muted">Web - Finished</span>
+                                        <span class="font-mono text-xs text-muted">Web / Finished</span>
                                     </div>
                                     <span class="font-mono text-xs tabular-nums text-muted">Oct 2026</span>
                                 </div>
@@ -209,7 +213,7 @@
                                 <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-1.5">
                                     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                                         <h3 class="text-lg font-medium text-primary">Proctor</h3>
-                                        <span class="font-mono text-xs text-muted">Terminal - Finished</span>
+                                        <span class="font-mono text-xs text-muted">Terminal / Finished</span>
                                     </div>
                                     <span class="font-mono text-xs tabular-nums text-muted">Sep - Oct 2026</span>
                                 </div>
@@ -242,7 +246,7 @@
                                 <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-1.5">
                                     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                                         <h3 class="text-lg font-medium text-primary">PyDFile</h3>
-                                        <span class="font-mono text-xs text-muted">Windows - Finished</span>
+                                        <span class="font-mono text-xs text-muted">Windows / Finished</span>
                                     </div>
                                     <span class="font-mono text-xs tabular-nums text-muted">Jul - Aug 2026</span>
                                 </div>
@@ -347,9 +351,13 @@
                         class="underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">
                         Telegram
                     </a>
-                    <a href="https://facebook.com/TongAnWasHere" target="_blank" rel="noopener noreferrer"
+                    <a href="https://facebook.com/tonganwashere" target="_blank" rel="noopener noreferrer"
                         class="underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">
                         Facebook
+                    </a>
+                    <a href="https://www.tiktok.com/@tonganwashere" target="_blank" rel="noopener noreferrer"
+                        class="underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">
+                        TikTok
                     </a>
                     <a href="https://github.com/tonganwashere" target="_blank" rel="noopener noreferrer"
                         class="underline underline-offset-4 decoration-sub hover:text-primary hover:decoration-primary transition-colors duration-150">
@@ -382,6 +390,29 @@
     <script src="/assets/js/search.js" defer></script>
     <script src="/assets/js/chat-core.js" defer></script>
     <script src="/assets/js/assistant.js" defer></script>
+    <script>
+        (function () {
+            const btn = document.getElementById("hero-avatar-btn");
+            const msg = document.getElementById("hero-avatar-msg");
+            if (!btn || !msg) return;
+            const lines = ["stop poking me", "seriously", "bro", ":D"];
+            let idx = 0;
+            let timer = null;
+            function say(text) {
+                msg.textContent = text;
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    msg.textContent = "";
+                    idx = 0;
+                }, 2500);
+            }
+            btn.addEventListener("click", () => {
+                say(lines[idx % lines.length]);
+                idx += 1;
+            });
+            window.addEventListener("theme:spam", () => say("MY EYES >_<"));
+        })();
+    </script>
 </body>
 
 </html>

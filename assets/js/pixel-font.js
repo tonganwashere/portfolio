@@ -15,7 +15,7 @@
             btn.classList.remove('text-primary');
             btn.classList.add('text-sub');
             btn.setAttribute('aria-pressed', 'false');
-            btn.title = 'Switch to pixel font';
+            btn.title = 'Switch to Minecraft mode';
         }
     }
 

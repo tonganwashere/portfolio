@@ -7,14 +7,15 @@
         { group: "Pages", title: "About", subtitle: "Background, education, and experience", href: "/about/", keywords: "bio istad university cambodia" },
         { group: "Pages", title: "CV", subtitle: "Curriculum vitae and PDF download", href: "/cv/", keywords: "resume pdf" },
         { group: "Pages", title: "Ask AI", subtitle: "Chat with Tongan AI", href: "/chat/", keywords: "assistant chatbot gemini" },
-        { group: "Projects", title: "Genera", subtitle: "Web · Python, Flask, SQLite, IndexedDB", href: "/projects/genera/", keywords: "flashcard trivia spaced repetition leitner offline javascript service worker" },
-        { group: "Projects", title: "Proctor", subtitle: "Terminal · Java, PostgreSQL, Ollama", href: "/projects/proctor/", keywords: "exam quiz mvc local ai terminal ui" },
-        { group: "Projects", title: "PyDFile", subtitle: "Windows · Python, CustomTkinter, PyMuPDF", href: "/projects/pydfile/", keywords: "pdf desktop offline pikepdf pyinstaller exe" },
-        { group: "Projects", title: "Pitch Flip", subtitle: "Android · Kotlin, OpenGL ES 2.0", href: "/projects/pitch_flip/", keywords: "coin 3d mobile opengl" },
-        { group: "Projects", title: "Wordle++", subtitle: "Terminal · C++, FTXUI, CMake", href: "/projects/wordlepp/", keywords: "word game cpp nlohmann json terminal" },
+        { group: "Projects", title: "Genera", subtitle: "Web: Python, Flask, SQLite, IndexedDB", href: "/projects/genera/", keywords: "flashcard trivia spaced repetition leitner offline javascript service worker" },
+        { group: "Projects", title: "Proctor", subtitle: "Terminal: Java, PostgreSQL, Ollama", href: "/projects/proctor/", keywords: "exam quiz mvc local ai terminal ui" },
+        { group: "Projects", title: "PyDFile", subtitle: "Windows: Python, CustomTkinter, PyMuPDF", href: "/projects/pydfile/", keywords: "pdf desktop offline pikepdf pyinstaller exe" },
+        { group: "Projects", title: "Pitch Flip", subtitle: "Android: Kotlin, OpenGL ES 2.0", href: "/projects/pitch_flip/", keywords: "coin 3d mobile opengl" },
+        { group: "Projects", title: "Wordle++", subtitle: "Terminal: C++, FTXUI, CMake", href: "/projects/wordlepp/", keywords: "word game cpp nlohmann json terminal" },
         { group: "Links", title: "GitHub", subtitle: "github.com/tonganwashere", href: "https://github.com/tonganwashere", external: true, keywords: "code repositories source" },
         { group: "Links", title: "Telegram", subtitle: "t.me/tonganwashere", href: "https://t.me/tonganwashere", external: true, keywords: "contact chat message" },
-        { group: "Links", title: "Facebook", subtitle: "facebook.com/TongAnWasHere", href: "https://facebook.com/TongAnWasHere", external: true, keywords: "social contact" }
+        { group: "Links", title: "Facebook", subtitle: "facebook.com/tonganwashere", href: "https://facebook.com/tonganwashere", external: true, keywords: "social contact" },
+        { group: "Links", title: "TikTok", subtitle: "tiktok.com/@tonganwashere", href: "https://www.tiktok.com/@tonganwashere", external: true, keywords: "social video contact" }
     ];
 
     const SEARCHABLE = ITEMS.map((item) => ({
@@ -50,12 +51,12 @@
             <div role="dialog" aria-modal="true" aria-label="Search site" class="w-full max-w-lg rounded-xl border border-line bg-surface shadow-lg overflow-hidden">
                 <div class="flex items-center gap-3 px-4 border-b border-line">
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input id="search-input" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-listbox" aria-autocomplete="list" placeholder="Search pages, projects, stack..." class="w-full bg-transparent text-sm sm:text-base text-primary placeholder:text-muted focus:outline-none py-3.5" />
+                    <input id="search-input" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-listbox" aria-autocomplete="list" placeholder="Search projects, pages, whatever..." class="w-full bg-transparent text-sm sm:text-base text-primary placeholder:text-muted focus:outline-none py-3.5" />
                     <button type="button" id="search-close" aria-label="Close search" class="shrink-0 px-1.5 py-0.5 text-[11px] font-mono text-muted hover:text-primary bg-canvas border border-line rounded transition-colors duration-150 cursor-pointer">Esc</button>
                 </div>
                 <div id="search-listbox" role="listbox" aria-label="Search results" class="max-h-[60vh] overflow-y-auto py-2"></div>
                 <div class="hidden sm:flex items-center justify-between px-4 py-2 border-t border-line bg-canvas text-[11px] font-mono text-muted">
-                    <span>↑↓ navigate · ↵ open</span>
+                    <span class="flex items-center gap-3"><span>↑↓ navigate</span><span>↵ open</span></span>
                     <span>Esc close</span>
                 </div>
             </div>
@@ -112,7 +113,7 @@
             : ITEMS.slice();
 
         if (!filtered.length) {
-            listbox.innerHTML = '<p class="px-4 py-8 text-center text-sm text-muted">No matches.</p>';
+            listbox.innerHTML = '<p class="px-4 py-8 text-center text-sm text-muted">Nothing here. Maybe I haven\'t built it yet :/</p>';
             setActive(-1, false);
             return;
         }
