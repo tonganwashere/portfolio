@@ -9,7 +9,8 @@ Hor Tongan builds software across Python, Java, Kotlin, C++, JavaScript, and SQL
 - Website: https://tongan.dev/
 - GitHub: https://github.com/tonganwashere
 - Telegram: https://t.me/tonganwashere
-- Facebook: https://facebook.com/TongAnWasHere
+- Facebook: https://facebook.com/tonganwashere
+- TikTok: https://www.tiktok.com/@tonganwashere
 - CV: https://tongan.dev/cv/
 
 ## Pages

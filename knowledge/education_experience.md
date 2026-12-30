@@ -2,8 +2,8 @@
 
 ## Education History
 - The University of Cambodia: Bachelor of Science in Information Technology (Third Year, Dec 2024 - Present). Scholarship student.
-- ISTAD Foundation Course: Java, PostgreSQL, React, Git workflows (May - Oct 2026). Top 3 student individually, Top 1 team capstone for NEXA.
-- ISTAD Pre-University Course: C++, OOP, data structures, terminal development (Jan - Mar 2026). Top 3 student individually, Top 1 project for Wordle++.
+- ISTAD Foundation Course (Web Development Fundamental): Java, database modeling, React, UI/UX, Git, full deployment (May 2026 - Oct 2026). Top 3 student individually out of 24, Top 1 team capstone for NEXA.
+- ISTAD Pre-University Course (C++ Programming): C++, OOP, data structures, algorithms, terminal development (Jan 2026 - Mar 2026). Top 3 student individually out of 42, Top 1 project for Wordle++.
 - Samdach Techo Hunsen Suong High School: High School Diploma (BacII passed Oct 2024).
 
 ## Work Experience

@@ -14,7 +14,7 @@
 - Leadership Style: Highly proactive and values constructive feedback. Strongly dislikes passive silence in team projects.
 - Sleep: Night owl (sleeps 1:00 AM to 4:00 AM).
 - Workstations: Windows on desktop PC for daily tasks. CachyOS (optimized Arch Linux) on slow laptop for speed.
-- Coding Environment: Prefers complete silence when coding. No background music.
+- Coding Environment: Prefers complete silence when coding or doing any work that requires thinking. No background music.
 - Tooling: VS Code (minimal extensions), Android Studio, Godot 4.8, native Git CLI, Bash, CMake.
 - Learning Approach: Learn by building real projects rather than watching tutorials.
 
@@ -28,7 +28,7 @@
 
 ## Engineering Philosophy
 - Anti-Overengineering: Radical simplicity. Minimal code, minimal bloat, semantic structure, zero unnecessary frameworks.
-- Offline-First: Lives in a rented room in Phnom Penh with unreliable Wi-Fi, relying on mobile hotspot. Designs apps to work 100% offline without mandatory internet.
+- Offline Support: Lives in a rented room in Phnom Penh with unreliable Wi-Fi, relying on mobile hotspot. Designs apps to work completely offline without requiring internet.
 - Favorite Language: Java (strict OOP structure, predictable, straightforward English keywords).
 - Career Motivation & Availability: Open to developer internships, junior roles, and serious collaborations (no elitist preference for a specific niche or stack). Pragmatic and driven to achieve financial security through professional software engineering.
 
@@ -37,4 +37,5 @@
 - Email: tonganwashere@gmail.com
 - GitHub: https://github.com/tonganwashere
 - Telegram: @tonganwashere (https://t.me/tonganwashere)
-- Facebook: https://facebook.com/TongAnWasHere
+- Facebook: https://facebook.com/tonganwashere
+- TikTok: @tonganwashere (https://www.tiktok.com/@tonganwashere)

@@ -6,14 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#141414" />
     <title>PyDFile - Hor Tongan</title>
-    <meta name="description" content="PyDFile, a local-first desktop PDF utility built in Python. Merge, split, compress, protect, convert, and more, all offline." />
+    <meta name="description" content="PyDFile, a local desktop PDF tool built in Python. Merge, split, compress, protect, convert, and more, all offline." />
     <link rel="canonical" href="https://tongan.dev/projects/pydfile/" />
 
     <!-- Open Graph / Facebook / LinkedIn / Discord / Telegram -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://tongan.dev/projects/pydfile/" />
     <meta property="og:title" content="PyDFile - Hor Tongan" />
-    <meta property="og:description" content="PyDFile, a local-first desktop PDF utility built in Python. Merge, split, compress, protect, convert, and more, all offline." />
+    <meta property="og:description" content="PyDFile, a local desktop PDF tool built in Python. Merge, split, compress, protect, convert, and more, all offline." />
     <meta property="og:image" content="https://tongan.dev/projects/pydfile/media/dark_theme.webp" />
     <meta property="og:site_name" content="Hor Tongan" />
 
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://tongan.dev/projects/pydfile/" />
     <meta name="twitter:title" content="PyDFile - Hor Tongan" />
-    <meta name="twitter:description" content="PyDFile, a local-first desktop PDF utility built in Python. Merge, split, compress, protect, convert, and more, all offline." />
+    <meta name="twitter:description" content="PyDFile, a local desktop PDF tool built in Python. Merge, split, compress, protect, convert, and more, all offline." />
     <meta name="twitter:image" content="https://tongan.dev/projects/pydfile/media/dark_theme.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=2" />
@@ -50,7 +50,7 @@
         "@type": "SoftwareApplication",
         "name": "PyDFile",
         "url": "https://tongan.dev/projects/pydfile/",
-        "description": "Local-first desktop PDF utility built in Python. Merge, split, compress, protect, watermark, convert, and extract text - all offline as a standalone Windows executable.",
+        "description": "Local desktop PDF tool built in Python. Merge, split, compress, protect, watermark, convert, and extract text, all offline as a standalone Windows executable.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows",
         "author": {
@@ -94,7 +94,7 @@
         <section class="pt-12 pb-10">
             <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between mb-6">
                 <div>
-                    <p class="font-mono text-xs tabular-nums text-muted mb-3">Jul - Aug 2026 · Windows · Solo developer</p>
+                    <p class="font-mono text-xs tabular-nums text-muted mb-3">Jul - Aug 2026 / Windows / Solo developer</p>
                     <h1 class="text-4xl font-medium mb-4">PyDFile</h1>
                     <p class="text-lg text-sub leading-relaxed max-w-xl">
                         A local desktop PDF tool built in Python for merging, splitting, compressing, watermarking, protecting, converting, and extracting text, all offline in a standalone Windows executable.
@@ -129,7 +129,7 @@
                 <div class="text-base text-sub leading-loose space-y-4">
                     <p>PyDFile is a desktop PDF tool built in Python and packaged as a standalone Windows executable. The core idea is that it runs entirely on your machine with no internet connection needed, no files uploaded to a server, and nothing leaving the computer. Most online PDF tools require an internet connection to use or for you to hand your documents to a third party, which matters when the files are private.</p>
                     <p>The app covers 10 tools: merging multiple PDFs into one, splitting a PDF into separate pages or ranges, reordering pages, compressing file size, adding watermarks, adding page numbers, password-protecting a PDF, unlocking a password-protected PDF (if you own it), converting between PDF and image formats, and extracting all text content from a PDF. Each tool gets its own page in the interface.</p>
-                    <p>The interface is built with CustomTkinter, which handles dark and light mode natively. PDF manipulation goes through PyMuPDF for most operations and pikepdf for anything password-related, since the 2 libraries handle different aspects of the PDF spec more cleanly. The codebase splits into a core layer for PDF and image logic, a UI layer for reusable interface components, and a utilities layer for constants and file helpers, so adding a new tool means writing the logic and dropping in a new page without touching the rest.</p>
+                    <p>The interface is built with CustomTkinter, which handles dark and light mode natively. PDF manipulation goes through PyMuPDF for most operations and pikepdf for anything password-related, since the 2 libraries handle different aspects of the PDF spec more cleanly. The codebase splits into a core layer for PDF and image logic, a UI layer for reusable interface components, and a helper layer for constants and file operations, so adding a new tool means writing the logic and dropping in a new page without touching the rest.</p>
                     <p>The .exe is built with PyInstaller so anyone on Windows can run it without installing Python or any dependencies.</p>
                 </div>
             </div>

@@ -94,7 +94,7 @@
         <section class="pt-12 pb-10">
             <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between mb-6">
                 <div>
-                    <p class="font-mono text-xs tabular-nums text-muted mb-3">Oct 2026 · Web · Solo developer</p>
+                    <p class="font-mono text-xs tabular-nums text-muted mb-3">Oct 2026 / Web / Solo developer</p>
                     <h1 class="text-4xl font-medium mb-4">Genera</h1>
                     <p class="text-lg text-sub leading-relaxed max-w-xl">
                         A flashcard web app with ~4,500 trivia questions, 5-box Leitner spaced repetition, local IndexedDB storage, and cross-device sync with conflict resolution.
@@ -130,7 +130,7 @@
                 <div class="text-base text-sub leading-loose space-y-4">
                     <p>Genera is a flashcard web app built to make learning general knowledge trivia structured and consistent. It comes pre-loaded with about 4,500 trivia questions across 24 categories sourced from Open Trivia DB, alongside tools to create custom cards or import decks from CSV and JSON files. The core study engine uses a 5-box Leitner spaced repetition system with expanding intervals (1, 2, 4, 8, and 16 days). Answering correctly advances a card toward graduation, while a miss resets it to Box 1 for review the next day. All scheduling runs on pure UTC date strings to prevent timezone shifts when traveling or reviewing late at night, and new official trivia cards are paced with configurable daily limits.</p>
                     <p>Architecture-wise, Genera prioritizes a Local Mode First workflow: users can study immediately with zero account registration, storing decks, progress, settings, and metadata locally in browser IndexedDB across five object stores. A service worker caches the complete app shell for instant loading offline. When the app detects an internet connection, it checks a catalog manifest to download and update trivia decks in IndexedDB in the background without interrupting progress.</p>
-                    <p>For cross-device study, Genera syncs to a Flask and SQLite backend deployed on Render. Offline mutations are tracked with dirty flags and pushed in batches. Conflicts are resolved via Last-Write-Wins based on ISO UTC timestamps, accompanied by an amber banner notifying the user if an edit was superseded. If someone starts in Local Mode and later creates an account, an intelligent merging pipeline reconciles cards and repoints local progress to canonical server records without duplicates.</p>
+                    <p>For cross-device study, Genera syncs to a Flask and SQLite backend deployed on Render. Offline mutations are tracked with dirty flags and pushed in batches. Conflicts are resolved via Last-Write-Wins based on ISO UTC timestamps, accompanied by an amber banner notifying the user if an edit was superseded. If someone starts in Local Mode and later creates an account, a merging pipeline reconciles cards and maps local progress to server records without duplicates.</p>
                     <p>Both the frontend and backend are written in a modular MVC pattern without external frontend frameworks. The backend features modular controllers and models, session auth with token versioning, CSRF validation, rate limiting, and email OTP verification powered by the Resend API.</p>
                 </div>
             </div>
@@ -177,7 +177,7 @@
                     <ul class="space-y-2.5 text-sm text-sub leading-relaxed">
                         <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>~4,500 trivia questions across 24 categories from Open Trivia DB, plus CSV/JSON import</span></li>
                         <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>5-box Leitner spaced repetition (1, 2, 4, 8, and 16-day intervals) scheduled in UTC</span></li>
-                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>Local-first IndexedDB storage (5 object stores) and service worker app-shell caching</span></li>
+                        <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>Works offline with local IndexedDB storage (5 object stores) and service worker caching</span></li>
                         <li class="flex gap-2.5"><span aria-hidden="true" class="font-mono text-muted shrink-0">-</span><span>Batch offline sync to Flask/SQLite with Last-Write-Wins conflict resolution and account merging</span></li>
                     </ul>
                 </div>

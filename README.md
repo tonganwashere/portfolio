@@ -6,9 +6,9 @@ Live at [tongan.dev](https://tongan.dev)
 
 ## Featured Projects
 
-- **[Genera](https://tongan.dev/projects/genera/):** Offline-first flashcard web app built with vanilla JS, Flask, and SQLite using a 5-box Leitner spaced repetition system, IndexedDB, and cross-device sync.
+- **[Genera](https://tongan.dev/projects/genera/):** Flashcard web app built with vanilla JS, Flask, and SQLite that works offline, using a 5-box Leitner spaced repetition system, IndexedDB, and cross-device sync.
 - **[Proctor](https://tongan.dev/projects/proctor/):** Terminal-based exam and quiz platform built in Java with MVC architecture, PostgreSQL, and AI grading via Ollama.
-- **[PyDFile](https://tongan.dev/projects/pydfile/):** Offline, local-first desktop PDF utility built in Python and packaged with PyInstaller for Windows.
+- **[PyDFile](https://tongan.dev/projects/pydfile/):** Offline desktop PDF tool built in Python and packaged with PyInstaller for Windows.
 - **[Pitch Flip](https://tongan.dev/projects/pitch_flip/):** Android coin-flip app built with Kotlin, rendered in 3D using OpenGL ES 2.0 with custom skins and a hidden volume-rigged mode.
 - **[Wordle++](https://tongan.dev/projects/wordlepp/):** Terminal-based Wordle clone built in C++ with FTXUI, accounts, leaderboards, and an admin panel.
 - **Tongan AI:** First-person interactive portfolio assistant on `/chat/` and as a floating widget, powered by Google Gemini (`gemini-3.5-flash-lite` primary with automatic fallback to `gemini-3.1-flash-lite` and `gemini-3.5-flash`), real-time SSE streaming, and a zero-dependency vanilla JS core.
@@ -47,5 +47,6 @@ node scripts/dev-server.js
 
 - **Email:** [tonganwashere@gmail.com](mailto:tonganwashere@gmail.com)
 - **Telegram:** [@tonganwashere](https://t.me/tonganwashere)
-- **Facebook:** [TongAn](https://facebook.com/TongAnWasHere)
+- **Facebook:** [tonganwashere](https://facebook.com/tonganwashere)
+- **TikTok:** [@tonganwashere](https://www.tiktok.com/@tonganwashere)
 - **GitHub:** [tonganwashere](https://github.com/tonganwashere)

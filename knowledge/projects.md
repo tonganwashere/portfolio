@@ -1,7 +1,7 @@
 # Projects: Technical Summary
 
 ## 1. Genera (October 2026)
-- Type: Offline-first flashcard web app
+- Type: Flashcard web app that works offline
 - Status: Finished, Live at https://genera-bvzb.onrender.com/
 - GitHub: https://github.com/tonganwashere/genera
 - Role: Solo developer (~1 month)
@@ -22,7 +22,7 @@
 - Database: PostgreSQL with automated startup schema validation and migrations.
 
 ## 3. PyDFile (July - August 2026)
-- Type: Offline desktop PDF management suite
+- Type: Offline desktop PDF tool
 - Status: Finished, Standalone Windows Executable v1.0.0
 - GitHub: https://github.com/tonganwashere/pydfile
 - Download: https://github.com/tonganwashere/pydfile/releases/tag/v1.0.0
